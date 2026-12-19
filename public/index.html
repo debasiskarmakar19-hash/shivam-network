@@ -127,6 +127,23 @@ html.app-mode .flip-header{top:0;transition:top .22s ease;will-change:top}
 html.app-mode body.app-scroll-hidden .flip-header{top:-135px}
 @media(prefers-reduced-motion:reduce){html.app-mode .flip-header{transition:none}}
 
+
+/* Desktop-first category directory: separate tiles for each accessory type */
+.desktop-category-hub{background:#fff;border:1px solid #e5e7eb;padding:20px;margin:18px 0 24px;box-shadow:0 1px 4px #0000000a}
+.category-hub-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.category-hub-heading h2{font-size:23px;margin:0;color:#172337}
+.category-hub-heading p{margin:5px 0 0;color:#68748c;font-size:13px}
+.category-hub-heading>a{color:#2874f0;text-decoration:none;font-size:13px;font-weight:800}
+.desktop-category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.desktop-category-grid a{min-height:132px;padding:15px 12px;border:1px solid #e8ebf0;border-radius:6px;background:linear-gradient(180deg,#fff,#fafcff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.desktop-category-grid a:hover{transform:translateY(-3px);border-color:#2874f0;box-shadow:0 6px 18px #2874f01a}
+.desktop-category-grid a>span{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#eef4ff;font-size:27px}
+.desktop-category-grid a>b{font-size:14px;color:#172337;line-height:1.35}
+.desktop-category-grid a>small{font-size:11px;color:#68748c;line-height:1.35}
+@media(max-width:1100px){.desktop-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){.desktop-category-hub{padding:14px;margin:12px 0 18px}.desktop-category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.desktop-category-grid a{min-height:112px;padding:10px 6px}}
+@media(max-width:560px){.desktop-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.desktop-category-grid a>span{width:44px;height:44px;font-size:23px}.desktop-category-grid a>b{font-size:13px}}
+
 </style>
 </head>
 <body>
@@ -155,6 +172,26 @@ html.app-mode body.app-scroll-hidden .flip-header{top:-135px}
 <nav class="shop-nav flip-category-strip"><a href="#products">🏷️ শপিং</a><a href="#products">📱 মোবাইল অ্যাকসেসরিজ</a><a href="#products">🎧 হেডফোন ও অডিও</a><a href="#products">🔌 চার্জার ও কেবল</a><a href="#services">🛠️ সার্ভিসিং</a><a href="#contact">📍 দোকানের ঠিকানা</a></nav>
 <main class="wrap"><div class="site-layout"><aside class="site-sidebar" id="siteSidebar"><div class="sidebar-head"><strong>☰ প্রধান মেনু</strong><button type="button" id="closeMenu" aria-label="মেনু বন্ধ করুন">✕</button></div><nav class="site-main-nav" aria-label="প্রধান মেনু"><button type="button" class="sidebar-account-toggle" id="sidebarAccountLink" aria-expanded="false" aria-controls="accountSubmenu">👤 আমার অ্যাকাউন্ট <span class="account-chevron" aria-hidden="true">⌄</span></button><nav id="accountSubmenu" class="account-submenu" aria-label="আমার অ্যাকাউন্টের অপশন" hidden></nav><a href="#home">🏠 হোম</a><a href="#products" data-select-category="মোবাইল ফোন">📱 মোবাইল ফোন</a><a href="#products" data-select-category="মোবাইল অ্যাকসেসরিজ">🛍️ মোবাইল অ্যাকসেসরিজ</a><a href="#services">🛠️ মোবাইল রিপেয়ারিং</a><a href="#orderForm">🧾 অর্ডার / কার্ট</a><a href="#contact">📍 যোগাযোগ</a></nav><h3 class="side-cat-title">🗂️ পণ্যের ক্যাটাগরি</h3><nav id="filters" class="site-category-nav" aria-label="পণ্যের ক্যাটাগরি"><button class="active" data-cat="all">সব পণ্য <span class="cat-count" id="allCount">0</span></button></nav></aside><div class="site-content">
  <section class="trust"><div>🎧 মোবাইল অ্যাকসেসরিজ<span>সব ধরনের দৈনন্দিন অ্যাকসেসরিজ</span></div><div>🔌 চার্জার ও কেবল<span>চার্জার, ডেটা কেবল ও অ্যাডাপ্টার</span></div><div>🛠️ রিপেয়ারিং সার্ভিস<span>মোবাইল ও কম্পিউটার সার্ভিসিং</span></div></section>
+  <section class="desktop-category-hub" aria-label="শপিং ক্যাটাগরি">
+   <div class="category-hub-heading"><div><h2>Shop by Category</h2><p>আপনার প্রয়োজনীয় পণ্যটি ক্যাটাগরি থেকে বেছে নিন</p></div><a href="#products" data-select-category="all">সব পণ্য দেখুন →</a></div>
+   <div class="desktop-category-grid">
+    <a href="#products" data-select-category="মোবাইল ফোন"><span>📱</span><b>মোবাইল ফোন</b><small>স্মার্টফোন ও হ্যান্ডসেট</small></a>
+    <a href="#products" data-select-category="চার্জার"><span>🔌</span><b>চার্জার</b><small>ফাস্ট চার্জার ও অ্যাডাপ্টার</small></a>
+    <a href="#products" data-select-category="ডেটা কেবল"><span>🔗</span><b>ডেটা কেবল</b><small>USB, Type-C ও Lightning</small></a>
+    <a href="#products" data-select-category="হেডফোন ও ইয়ারফোন"><span>🎧</span><b>হেডফোন ও ইয়ারফোন</b><small>Wired headphone ও earphone</small></a>
+    <a href="#products" data-select-category="TWS ইয়ারবাডস"><span>🎵</span><b>TWS ইয়ারবাডস</b><small>Wireless earbuds</small></a>
+    <a href="#products" data-select-category="ব্লুটুথ স্পিকার"><span>🔊</span><b>ব্লুটুথ স্পিকার</b><small>Portable speakers</small></a>
+    <a href="#products" data-select-category="মোবাইল কভার"><span>📱</span><b>মোবাইল কভার</b><small>Back cover ও case</small></a>
+    <a href="#products" data-select-category="টেম্পার্ড গ্লাস"><span>🛡️</span><b>টেম্পার্ড গ্লাস</b><small>Screen guard ও protector</small></a>
+    <a href="#products" data-select-category="পাওয়ার ব্যাংক"><span>🔋</span><b>পাওয়ার ব্যাংক</b><small>Portable charging</small></a>
+    <a href="#products" data-select-category="OTG ও অ্যাডাপ্টার"><span>🔁</span><b>OTG ও অ্যাডাপ্টার</b><small>OTG, converter ও adapter</small></a>
+    <a href="#products" data-select-category="মেমোরি কার্ড"><span>💾</span><b>মেমোরি কার্ড</b><small>Memory ও storage</small></a>
+    <a href="#products" data-select-category="মোবাইল স্ট্যান্ড"><span>📐</span><b>মোবাইল স্ট্যান্ড</b><small>Holder ও stand</small></a>
+    <a href="#products" data-select-category="কার চার্জার"><span>🚗</span><b>কার চার্জার</b><small>Car charging accessories</small></a>
+    <a href="#products" data-select-category="অন্যান্য অ্যাকসেসরিজ"><span>🛍️</span><b>অন্যান্য অ্যাকসেসরিজ</b><small>আরও দরকারি পার্টস</small></a>
+    <a href="#products" data-select-category="মোবাইল অ্যাকসেসরিজ"><span>🧩</span><b>সব মোবাইল অ্যাকসেসরিজ</b><small>সম্পূর্ণ অ্যাকসেসরিজ ক্যাটালগ</small></a>
+   </div>
+  </section>
   <section id="products">
   <div class="section-head"><div><h2>সব মোবাইল অ্যাকসেসরিজ</h2><p class="sub">All Accessories Available — পণ্য দেখুন, সার্চ করুন এবং কার্টে যোগ করুন</p></div></div>
   <div class="grid" id="productGrid"></div><nav id="productPagination" class="product-pagination" aria-label="পণ্যের পৃষ্ঠা"></nav>
