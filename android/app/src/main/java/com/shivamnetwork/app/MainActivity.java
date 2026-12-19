@@ -18,7 +18,7 @@ import android.webkit.WebResourceError;
 import android.widget.Toast;
 
 public class MainActivity extends Activity {
-    private static final String HOME = "https://shivam-network-backend.onrender.com/?app=1";
+    private static final String HOME = "https://shivam-network-0hnp.onrender.com/?app=1";
     private WebView webView;
     private ValueCallback<Uri[]> fileCallback;
     private static final int FILE_CHOOSER_REQUEST = 4102;
@@ -26,7 +26,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        // Match the app-mode storefront with Android system bars.
         getWindow().setStatusBarColor(Color.rgb(23, 104, 213));
         getWindow().setNavigationBarColor(Color.WHITE);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
@@ -158,14 +157,10 @@ public class MainActivity extends Activity {
             super.onBackPressed();
             return;
         }
-
-        // Ask the web app to close its current drawer/page before leaving it.
         webView.evaluateJavascript(
             "(function(){return window.__handleAppBack ? window.__handleAppBack() : false;})()",
             value -> {
-                if (!"true".equals(value)) {
-                    continueBackNavigation();
-                }
+                if (!"true".equals(value)) continueBackNavigation();
             }
         );
     }
