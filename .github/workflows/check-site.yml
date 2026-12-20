@@ -1,9 +1,9 @@
 name: Check Shivam Network website
 on:
   push:
-    branches: [main]
+    branches: [main, feat/shivam-network-admin-delivery-controls, fix/storefront-product-categories-and-qa]
   pull_request:
-    branches: [main]
+    branches: [main, feat/shivam-network-admin-delivery-controls]
   workflow_dispatch:
 permissions:
   contents: read
