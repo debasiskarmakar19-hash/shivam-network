@@ -52,6 +52,10 @@ assert.ok(adminJs.includes('["NEW","CONFIRMED","PROCESSING","SHIPPED","DELIVERED
 assert.ok(adminJs.includes('PROCESSING:"প্রসেসিং"'), "Admin processing status label is missing.");
 assert.ok(site.includes('PROCESSING:"প্রসেসিং"'), "Customer order processing status label is missing.");
 assert.ok(site.includes("customerAuth?.onAuthStateChanged"), "Android app must restore an existing Firebase email/password session.");
+assert.ok(read("customer-auth.js").includes('customerAuth.signInWithPhoneNumber(phone,await getVerifier())'), "Android app must support direct phone-number OTP sign-in.");
+assert.ok(read("customer-auth.js").includes('id="appPhoneNumber"') && read("customer-auth.js").includes('id="appConfirmLoginOtp"'), "Android phone OTP login UI is missing.");
+assert.ok(site.includes('document.body.classList.add("app-locked")') && site.includes('accountPanel.classList.add("app-login-gate")'), "Android app must show the login gate before opening the store.");
+assert.ok(read("android-app.css").includes("#accountLogin.app-phone-login") && read("android-app.css").includes(".category-products-group"), "Android marketplace login and category product styling is missing.");
 assert.ok(site.includes('<script src="/app-navigation.js"></script>'), "Dedicated Android app navigation must be loaded.");
 assert.ok(site.includes('data-account-tab="addresses"'), "Customer account address book shortcut is missing.");
 assert.ok(site.includes('data-account-tab="activity"') && site.includes('id="customerActivityTab"'), "Customer activity page is missing.");
