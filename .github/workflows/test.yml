@@ -1,11 +1,9 @@
 name: Shivam Network checks
-
 on:
   push:
-    branches: [main]
+    branches: [main, feat/shivam-network-admin-delivery-controls, fix/storefront-product-categories-and-qa]
   pull_request:
-    branches: [main]
-
+    branches: [main, feat/shivam-network-admin-delivery-controls]
 jobs:
   test:
     runs-on: ubuntu-latest
