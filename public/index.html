@@ -11,7 +11,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/app-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/android-app.css">
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="/i18n.js?v=20261220"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="/i18n.js?v=20261220-settings"></script>
 <meta name="description" content="শিবম নেটওয়ার্ক — মোবাইল অ্যাকসেসরিজের অনলাইন ক্যাটালগ, অর্ডার অনুরোধ, ফুলবাড়িয়া ও গড়বেতায় লোকাল ডেলিভারি এবং মোবাইল/কম্পিউটার সার্ভিস।">
 <title>শিবম নেটওয়ার্ক | মোবাইল শপ ও রিপেয়ারিং</title>
 <style>
@@ -144,7 +144,9 @@ html.app-mode body.app-scroll-hidden .flip-header{top:-135px}
 @media(max-width:850px){.desktop-category-hub{padding:14px;margin:12px 0 18px}.desktop-category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.desktop-category-grid a{min-height:112px;padding:10px 6px}}
 @media(max-width:560px){.desktop-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.desktop-category-grid a>span{width:44px;height:44px;font-size:23px}.desktop-category-grid a>b{font-size:13px}}
 
-</style>
+
+/* Admin-managed homepage layout */
+body.site-products-first .site-layout{display:block}body.site-products-first .site-sidebar{display:none}body.site-products-first .site-content{display:flex;flex-direction:column}body.site-products-first #products{order:-1;width:100%;margin-top:12px}body.site-products-first .grid{grid-template-columns:repeat(var(--product-columns,4),minmax(0,1fr))}body.site-hide-hero .hero,body.site-hide-hero .offer-ribbon{display:none!important}body.site-hide-category-hub .desktop-category-hub,body.site-hide-category-hub .accessories-head,body.site-hide-category-hub .feature-catalog{display:none!important}body.site-hide-trust .trust{display:none!important}body.site-show-sidebar .site-sidebar{display:block!important}#siteShareButton{position:fixed;right:18px;top:88px;z-index:20;border:0;border-radius:999px;padding:12px 18px;background:#16a34a;color:white;font-weight:800;box-shadow:0 5px 18px #0003;cursor:pointer}@media(max-width:850px){body.site-products-first .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#siteShareButton{top:auto;bottom:78px}}</style>
 </head>
 <body>
 <header class="top flip-header">
@@ -658,4 +660,4 @@ document.getElementById("appOrdersNav")?.addEventListener("click",()=>window.ope
   });
 })();
 </script>
-</body></html>
+<button id="siteShareButton" type="button">🔗 শেয়ার করুন</button><script>(async()=>{const d={siteName:"Shivam Network",heroEnabled:false,categoryHubEnabled:false,trustCardsEnabled:false,sidebarEnabled:false,showOutOfStock:false,productsPerRow:4,sortOrder:"newest",heroTitle:"",heroText:"",primaryColor:"#2858d8",accentColor:"#ffbd55",shareEnabled:true};let s={...d};try{const r=await fetch("/api/site-settings",{cache:"no-store"});if(r.ok)s={...d,...await r.json()}}catch(e){}const b=document.body;b.classList.add("site-products-first");b.classList.toggle("site-hide-hero",!s.heroEnabled);b.classList.toggle("site-hide-category-hub",!s.categoryHubEnabled);b.classList.toggle("site-hide-trust",!s.trustCardsEnabled);b.classList.toggle("site-show-sidebar",!!s.sidebarEnabled);document.documentElement.style.setProperty("--blue",s.primaryColor);document.documentElement.style.setProperty("--gold",s.accentColor);document.documentElement.style.setProperty("--product-columns",String([2,3,4,5,6].includes(Number(s.productsPerRow))?Number(s.productsPerRow):4));const h=document.querySelector(".hero h1"),p=document.querySelector(".hero p");if(h&&s.heroTitle)h.textContent=s.heroTitle;if(p&&s.heroText)p.textContent=s.heroText;const share=document.getElementById("siteShareButton");share.hidden=s.shareEnabled===false;share.addEventListener("click",async()=>{const data={title:s.siteName||"Shivam Network",text:"Shivam Network — আমাদের অনলাইন শপ দেখুন",url:location.origin+"/"};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(data.url);alert("ওয়েবসাইটের লিংক কপি হয়েছে। WhatsApp বা Gmail-এ পেস্ট করে শেয়ার করুন।")}else window.prompt("ওয়েবসাইটের লিংক কপি করুন",data.url)}catch(e){if(e.name!=="AbortError")alert("শেয়ার করা যায়নি। "+data.url)}})})();</script></body></html>
