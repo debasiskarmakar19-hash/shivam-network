@@ -271,13 +271,26 @@ let category="all";
 const grid=document.getElementById("productGrid");
 const categoryLabels={};
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function mapCategory(v){return String(v||"অন্যান্য").trim()||"অন্যান্য"}
+function displayCategory(value){
+ const raw=String(value||"অন্যান্য").trim().replace(/\s+/g," ");
+ const lower=raw.toLocaleLowerCase();
+ if(/torch|emergency.?light|টর্চ|ইমার্জেন্সি/.test(lower))return "টর্চ ও ইমার্জেন্সি লাইট";
+ if(/earbuds|tws|ইয়ারবাড/.test(lower))return "TWS ইয়ারবাডস";
+ if(/headphone|earphone|headset|হেডফোন|ইয়ারফোন/.test(lower))return "হেডফোন ও ইয়ারফোন";
+ if(/charger|চার্জার/.test(lower))return "চার্জার";
+ if(/data.?cable|ডেটা কেবল|কেবল/.test(lower))return "ডেটা কেবল";
+ if(/mobile.?accessor|মোবাইল অ্যাকসেসরিজ/i.test(raw))return "মোবাইল অ্যাকসেসরিজ";
+ if(/mobile.?phone|smartphone|handset|মোবাইল ফোন/i.test(raw))return "মোবাইল ফোন";
+ const cleaned=raw.replace(/\s*s$/i,"").trim();
+ return cleaned||"অন্যান্য";
+}
+function mapCategory(v){return displayCategory(v)}
 function iconFor(cat){const s=String(cat).toLowerCase();if(/charge|cable|চার্জ|কেবল/.test(s))return "🔌";if(/audio|ear|head|অডিও|হেডফোন|ইয়ার/.test(s))return "🎧";if(/cover|glass|কভার|গ্লাস/.test(s))return "📱";if(/power|battery|পাওয়ার|ব্যাটারি/.test(s))return "🔋";if(/repair|সার্ভিস/.test(s))return "🛠️";return "🛍️"}
-const STORE_CATEGORIES=["মোবাইল ফোন","মোবাইল অ্যাকসেসরিজ","চার্জার","ডেটা কেবল","হেডফোন ও ইয়ারফোন","TWS ইয়ারবাডস","ব্লুটুথ স্পিকার","মোবাইল কভার","টেম্পার্ড গ্লাস","পাওয়ার ব্যাংক","OTG ও অ্যাডাপ্টার","মেমোরি কার্ড","মোবাইল স্ট্যান্ড","কার চার্জার","অন্যান্য অ্যাকসেসরিজ"];
-function categoryMatches(productCategory,selected){const p=String(productCategory||"").trim().toLocaleLowerCase(),c=String(selected||"").trim().toLocaleLowerCase();if(selected==="all")return true;if(selected==="মোবাইল অ্যাকসেসরিজ")return p!==""&&!["মোবাইল ফোন","mobile phone","smartphone","handset"].some(x=>p===x||p.includes(x));if(p===c||p.includes(c)||c.includes(p))return true;const aliases={"মোবাইল ফোন":["mobile phone","smartphone","handset","ফোন"],"চার্জার":["charger","চার্জিং"],"ডেটা কেবল":["data cable","cable","কেবল"],"হেডফোন ও ইয়ারফোন":["headphone","earphone","headset","হেডফোন","ইয়ারফোন"],"TWS ইয়ারবাডস":["tws","earbuds","ইয়ারবাড"],"ব্লুটুথ স্পিকার":["bluetooth speaker","speaker","স্পিকার"],"মোবাইল কভার":["cover","case","কভার"],"টেম্পার্ড গ্লাস":["tempered glass","screen guard","glass","গ্লাস"],"পাওয়ার ব্যাংক":["power bank","পাওয়ার ব্যাংক"],"OTG ও অ্যাডাপ্টার":["otg","adapter","অ্যাডাপ্টার"],"মেমোরি কার্ড":["memory card","sd card"],"মোবাইল স্ট্যান্ড":["mobile stand","holder","স্ট্যান্ড"],"কার চার্জার":["car charger"]};return (aliases[selected]||[]).some(a=>p.includes(a));}
+const STORE_CATEGORIES=["মোবাইল ফোন","মোবাইল অ্যাকসেসরিজ","চার্জার","ডেটা কেবল","হেডফোন ও ইয়ারফোন","TWS ইয়ারবাডস","ব্লুটুথ স্পিকার","মোবাইল কভার","টেম্পার্ড গ্লাস","পাওয়ার ব্যাংক","OTG ও অ্যাডাপ্টার","মেমোরি কার্ড","মোবাইল স্ট্যান্ড","কার চার্জার","অন্যান্য অ্যাকসেসরিজ","টর্চ ও ইমার্জেন্সি লাইট"];
+function categoryMatches(productCategory,selected){const p=displayCategory(productCategory).toLocaleLowerCase(),c=displayCategory(selected).toLocaleLowerCase();if(selected==="all")return true;if(selected==="মোবাইল অ্যাকসেসরিজ")return p!==""&&!["মোবাইল ফোন","mobile phone","smartphone","handset"].some(x=>p===x||p.includes(x));if(p===c||p.includes(c)||c.includes(p))return true;const aliases={"মোবাইল ফোন":["mobile phone","smartphone","handset","ফোন"],"চার্জার":["charger","চার্জিং"],"ডেটা কেবল":["data cable","cable","কেবল"],"হেডফোন ও ইয়ারফোন":["headphone","earphone","headset","হেডফোন","ইয়ারফোন"],"TWS ইয়ারবাডস":["tws","earbuds","ইয়ারবাড"],"ব্লুটুথ স্পিকার":["bluetooth speaker","speaker","স্পিকার"],"মোবাইল কভার":["cover","case","কভার"],"টেম্পার্ড গ্লাস":["tempered glass","screen guard","glass","গ্লাস"],"পাওয়ার ব্যাংক":["power bank","পাওয়ার ব্যাংক"],"OTG ও অ্যাডাপ্টার":["otg","adapter","অ্যাডাপ্টার"],"মেমোরি কার্ড":["memory card","sd card"],"মোবাইল স্ট্যান্ড":["mobile stand","holder","স্ট্যান্ড"],"কার চার্জার":["car charger"]};return (aliases[selected]||[]).some(a=>p.includes(a));}
 function renderCategories(){
  const counts={};
- products.forEach(p=>counts[p.category]=(counts[p.category]||0)+1);
+ products.forEach(p=>{const label=displayCategory(p.category);counts[label]=(counts[label]||0)+1});
  const names=[...new Set([...STORE_CATEGORIES,...Object.keys(counts).filter(n=>!STORE_CATEGORIES.includes(n))])];
  document.getElementById("allCount").textContent=products.length;
  const allButton='<button class="'+(category==="all"?"active":"")+'" data-cat="all">🏠 '+tr("সব পণ্য")+' <span class="cat-count">'+products.length+'</span></button>';
@@ -293,7 +306,7 @@ function render(){
   const image=p.image&&/^(https?:\/\/|data:image\/jpeg;base64,)/i.test(p.image)?'<img src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" style="width:100%;height:112px;object-fit:contain;border-radius:13px;background:#f7f8ff">':'<div class="product-icon" aria-hidden="true">'+iconFor(p.cat)+'</div>';
   const stockText=p.stock>0?tr('স্টক: ')+p.stock:tr('স্টক নেই');
   const disabled=p.stock<=0?'disabled':'';
-  return '<article class="card">'+image+'<span class="tag">'+escapeHTML(p.category||categoryLabels[p.cat])+'</span><h3>'+escapeHTML(p.name)+'</h3><p>'+escapeHTML(p.desc||"") +'</p><p style="margin-top:8px;color:#18233d;font-weight:800">₹'+Number(p.price||0).toLocaleString("en-IN")+(p.mrp>p.price?' <del style="font-size:12px;color:#75819a;font-weight:500">₹'+Number(p.mrp).toLocaleString("en-IN")+'</del>':"")+'</p><p class="note">'+stockText+'</p>'+(p.shopVerified?'<p class="note" style="color:#167345;font-weight:700">✓ দোকান থেকে তথ্য যাচাই করা হয়েছে</p>':"")+'<button class="btn ghost" data-details="'+escapeHTML(p.id)+'" style="width:100%;margin-top:8px">বিস্তারিত দেখুন</button><button class="btn blue" data-add="'+escapeHTML(p.id)+'" '+disabled+'>'+tr('কার্টে যোগ করুন')+'</button><button class="btn buy-now" data-buy="'+escapeHTML(p.id)+'" '+disabled+'>এখনই কিনুন</button></article>';
+  return '<article class="card">'+image+'<span class="tag">'+escapeHTML(displayCategory(p.category||categoryLabels[p.cat]))+'</span><h3>'+escapeHTML(p.name)+'</h3><p>'+escapeHTML(p.desc||"") +'</p><p style="margin-top:8px;color:#18233d;font-weight:800">₹'+Number(p.price||0).toLocaleString("en-IN")+(p.mrp>p.price?' <del style="font-size:12px;color:#75819a;font-weight:500">₹'+Number(p.mrp).toLocaleString("en-IN")+'</del>':"")+'</p><p class="note">'+stockText+'</p>'+(p.shopVerified?'<p class="note" style="color:#167345;font-weight:700">✓ দোকান থেকে তথ্য যাচাই করা হয়েছে</p>':"")+'<button class="btn ghost" data-details="'+escapeHTML(p.id)+'" style="width:100%;margin-top:8px">বিস্তারিত দেখুন</button><button class="btn blue" data-add="'+escapeHTML(p.id)+'" '+disabled+'>'+tr('কার্টে যোগ করুন')+'</button><button class="btn buy-now" data-buy="'+escapeHTML(p.id)+'" '+disabled+'>এখনই কিনুন</button></article>';
  }).join(""):'<div class="empty">'+(list.length?"এই পাতায় পণ্য নেই।":tr('এখনও কোনো পণ্য যোগ করা হয়নি।'))+'</div>';
  renderPagination(list.length,totalPages);
  renderCart();
