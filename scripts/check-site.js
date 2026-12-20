@@ -43,7 +43,7 @@ assert.ok(serverJs.includes('app.get("/api/admin/session",requireFirebase,adminO
 assert.ok(adminJs.includes('fetch("/api/admin/session"'), "Admin dashboard must verify server-side Admin permission before showing the dashboard.");
 assert.ok(adminJs.includes('$("dashboard").classList.add("hidden")'), "Admin dashboard must remain hidden until server authorization succeeds.");
 assert.ok(site.includes('id="guestCheckoutFields"'), "Public website guest checkout fields are missing.");
-assert.ok(site.includes("html:not(.app-mode) .account-panel"), "Customer account must be hidden on the public website.");
+assert.ok(/id="accountPanel"[^>]*\shidden/.test(site), "Customer account must start hidden until the customer opens it.");
 assert.ok(site.includes('id="loginEmail"') && site.includes('id="loginPassword"') && site.includes('id="emailRegister"'), "Android customer login must support Firebase email/password registration and login.");
 assert.ok(serverJs.includes('orderSource:user?"ANDROID_APP":"PUBLIC_WEBSITE"'), "Orders must record their source.");
 assert.ok(serverJs.includes("const quantities=new Map()"), "Duplicate cart items are not normalized before stock reservation.");
