@@ -147,7 +147,25 @@ html.app-mode body.app-scroll-hidden .flip-header{top:-135px}
 
 
 /* Admin-managed homepage layout */
-body.site-products-first .site-layout{display:block}body.site-products-first .site-sidebar{display:none}body.site-products-first .site-content{display:flex;flex-direction:column}body.site-products-first #products{order:-1;width:100%;margin-top:12px}body.site-products-first .grid{grid-template-columns:repeat(var(--product-columns,4),minmax(0,1fr))}body.site-hide-hero .hero,body.site-hide-hero .offer-ribbon{display:none!important}body.site-hide-category-hub .desktop-category-hub,body.site-hide-category-hub .accessories-head,body.site-hide-category-hub .feature-catalog{display:none!important}body.site-hide-trust .trust{display:none!important}body.site-show-sidebar .site-sidebar{display:block!important}#siteShareButton{position:fixed;right:18px;top:88px;z-index:20;border:0;border-radius:999px;padding:12px 18px;background:#16a34a;color:white;font-weight:800;box-shadow:0 5px 18px #0003;cursor:pointer}@media(max-width:850px){body.site-products-first .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#siteShareButton{top:auto;bottom:78px}}</style>
+body.site-products-first .site-layout{display:block}body.site-products-first .site-sidebar{display:none}body.site-products-first .site-content{display:flex;flex-direction:column}body.site-products-first #products{order:-1;width:100%;margin-top:12px}body.site-products-first .grid{grid-template-columns:repeat(var(--product-columns,4),minmax(0,1fr))}body.site-hide-hero .hero,body.site-hide-hero .offer-ribbon{display:none!important}body.site-hide-category-hub .desktop-category-hub,body.site-hide-category-hub .accessories-head,body.site-hide-category-hub .feature-catalog{display:none!important}body.site-hide-trust .trust{display:none!important}body.site-show-sidebar .site-sidebar{display:block!important}#siteShareButton{position:fixed;right:18px;top:88px;z-index:20;border:0;border-radius:999px;padding:12px 18px;background:#16a34a;color:white;font-weight:800;box-shadow:0 5px 18px #0003;cursor:pointer}@media(max-width:850px){body.site-products-first .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#siteShareButton{top:auto;bottom:78px}}
+/* Customer marketplace home: visible category directory and grouped product rows */
+body.site-products-first .site-content{display:flex;flex-direction:column;gap:18px}
+body.site-products-first .desktop-category-hub{display:block!important;order:0}
+body.site-products-first #products{order:1;width:100%;margin-top:0}
+body.site-products-first .accessories-head,body.site-products-first .feature-catalog{display:none!important}
+body.site-hide-category-hub .desktop-category-hub{display:block!important}
+#productGrid.category-groups{display:block!important}
+.category-products-group{background:#fff;border:1px solid #e6e9ef;padding:16px;margin:0 0 16px;box-shadow:0 1px 4px #0000000a}
+.category-products-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;border-bottom:1px solid #edf0f5;padding-bottom:10px}
+.category-products-heading h3{margin:0;color:#172337;font-size:19px}
+.category-products-heading small{color:#68748c;font-size:12px}
+.category-products-heading button{border:0;background:#2874f0;color:#fff;border-radius:3px;padding:9px 13px;font-weight:750;cursor:pointer;white-space:nowrap}
+.category-products-grid{display:grid;grid-template-columns:repeat(var(--product-columns,4),minmax(0,1fr));gap:12px}
+.app-download-footer{display:flex;justify-content:center;align-items:center;gap:9px;margin:10px auto 0;font-size:11px;color:#c7d1ec}
+.app-download-footer a{display:inline-flex;padding:5px 9px;border:1px solid #8290ad;border-radius:3px;color:#fff;text-decoration:none;font-size:11px;font-weight:700}
+@media(max-width:850px){.category-products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-products-group{padding:11px;margin-bottom:11px}}
+@media(max-width:560px){.category-products-heading h3{font-size:15px}.category-products-heading button{font-size:11px;padding:7px 9px}.category-products-grid{gap:8px}.app-download-footer{flex-wrap:wrap}}
+</style>
 </head>
 <body>
 <header class="top flip-header">
@@ -171,33 +189,14 @@ body.site-products-first .site-layout{display:block}body.site-products-first .si
  <p>স্মার্টফোন ও দৈনন্দিন মোবাইল অ্যাকসেসরিজ দেখুন, পছন্দের পণ্য কার্টে যোগ করুন এবং মোবাইল রিপেয়ারিংয়ের অনুরোধ সরাসরি পাঠান। স্বাগতম শিবম নেটওয়ার্কে।</p>
  <div class="hero-actions"><a class="btn" href="#products">পণ্য দেখুন</a><a class="btn ghost" href="https://wa.me/916294701353" target="_blank" rel="noopener">দোকানে যোগাযোগ করুন</a></div>
 </div></section>
-<section class="app-download-banner" aria-label="Android app download" style="max-width:1180px;margin:18px auto;padding:16px 20px;border:1px solid #dbe5f5;border-radius:16px;background:#f4f8ff;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
- <div><strong style="display:block;font-size:1.05rem;color:#173b78">📱 Shivam Network Android App</strong><span style="display:block;color:#42536b;font-size:.92rem;margin-top:4px">মোবাইলে অ্যাপ ডাউনলোড করে ইনস্টল করুন · Version 1.0.9</span></div>
- <a class="btn blue" id="downloadAndroidApk" href="https://github.com/debasiskarmakar19-hash/shivam-network/releases/download/v1.0.9/ShivamNetwork-1.0.9-release.apk" target="_blank" rel="noopener" download style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap">⬇ Android APK ডাউনলোড</a>
-</section>
+
 <div class="offer-ribbon local-delivery-offer"><strong>🚚 ফুলবাড়িয়া ও গড়বেতায় লোকাল ডেলিভারি</strong><span>আপনার এলাকায় ডেলিভারি চার্জ, সময় ও চলতি অফার অর্ডারের আগে WhatsApp-এ জেনে নিন।</span><a href="https://wa.me/916294701353?text=Shivam%20Network%20local%20delivery%20offer%20details" target="_blank" rel="noopener">লোকাল ডেলিভারি অফার জানুন</a></div>
 <nav class="shop-nav flip-category-strip"><a href="#products">🏷️ শপিং</a><a href="#products">📱 মোবাইল অ্যাকসেসরিজ</a><a href="#products">🎧 হেডফোন ও অডিও</a><a href="#products">🔌 চার্জার ও কেবল</a><a href="#services">🛠️ সার্ভিসিং</a><a href="#contact">📍 দোকানের ঠিকানা</a></nav>
 <main class="wrap"><div class="site-layout"><aside class="site-sidebar" id="siteSidebar"><div class="sidebar-head"><strong>☰ প্রধান মেনু</strong><button type="button" id="closeMenu" aria-label="মেনু বন্ধ করুন">✕</button></div><nav class="site-main-nav" aria-label="প্রধান মেনু"><button type="button" class="sidebar-account-toggle" id="sidebarAccountLink" aria-expanded="false" aria-controls="accountSubmenu">👤 আমার অ্যাকাউন্ট <span class="account-chevron" aria-hidden="true">⌄</span></button><nav id="accountSubmenu" class="account-submenu" aria-label="আমার অ্যাকাউন্টের অপশন" hidden></nav><a href="#home">🏠 হোম</a><a href="#products" data-select-category="মোবাইল ফোন">📱 মোবাইল ফোন</a><a href="#products" data-select-category="মোবাইল অ্যাকসেসরিজ">🛍️ মোবাইল অ্যাকসেসরিজ</a><a href="#services">🛠️ মোবাইল রিপেয়ারিং</a><a href="#orderForm">🧾 অর্ডার / কার্ট</a><a href="#contact">📍 যোগাযোগ</a></nav><h3 class="side-cat-title">🗂️ পণ্যের ক্যাটাগরি</h3><nav id="filters" class="site-category-nav" aria-label="পণ্যের ক্যাটাগরি"><button class="active" data-cat="all">সব পণ্য <span class="cat-count" id="allCount">0</span></button></nav></aside><div class="site-content">
  <section class="trust"><div>🎧 মোবাইল অ্যাকসেসরিজ<span>সব ধরনের দৈনন্দিন অ্যাকসেসরিজ</span></div><div>🔌 চার্জার ও কেবল<span>চার্জার, ডেটা কেবল ও অ্যাডাপ্টার</span></div><div>🛠️ রিপেয়ারিং সার্ভিস<span>মোবাইল ও কম্পিউটার সার্ভিসিং</span></div></section>
   <section class="desktop-category-hub" aria-label="শপিং ক্যাটাগরি">
    <div class="category-hub-heading"><div><h2>Shop by Category</h2><p>আপনার প্রয়োজনীয় পণ্যটি ক্যাটাগরি থেকে বেছে নিন</p></div><a href="#products" data-select-category="all">সব পণ্য দেখুন →</a></div>
-   <div class="desktop-category-grid">
-    <a href="#products" data-select-category="মোবাইল ফোন"><span>📱</span><b>মোবাইল ফোন</b><small>স্মার্টফোন ও হ্যান্ডসেট</small></a>
-    <a href="#products" data-select-category="চার্জার"><span>🔌</span><b>চার্জার</b><small>ফাস্ট চার্জার ও অ্যাডাপ্টার</small></a>
-    <a href="#products" data-select-category="ডেটা কেবল"><span>🔗</span><b>ডেটা কেবল</b><small>USB, Type-C ও Lightning</small></a>
-    <a href="#products" data-select-category="হেডফোন ও ইয়ারফোন"><span>🎧</span><b>হেডফোন ও ইয়ারফোন</b><small>Wired headphone ও earphone</small></a>
-    <a href="#products" data-select-category="TWS ইয়ারবাডস"><span>🎵</span><b>TWS ইয়ারবাডস</b><small>Wireless earbuds</small></a>
-    <a href="#products" data-select-category="ব্লুটুথ স্পিকার"><span>🔊</span><b>ব্লুটুথ স্পিকার</b><small>Portable speakers</small></a>
-    <a href="#products" data-select-category="মোবাইল কভার"><span>📱</span><b>মোবাইল কভার</b><small>Back cover ও case</small></a>
-    <a href="#products" data-select-category="টেম্পার্ড গ্লাস"><span>🛡️</span><b>টেম্পার্ড গ্লাস</b><small>Screen guard ও protector</small></a>
-    <a href="#products" data-select-category="পাওয়ার ব্যাংক"><span>🔋</span><b>পাওয়ার ব্যাংক</b><small>Portable charging</small></a>
-    <a href="#products" data-select-category="OTG ও অ্যাডাপ্টার"><span>🔁</span><b>OTG ও অ্যাডাপ্টার</b><small>OTG, converter ও adapter</small></a>
-    <a href="#products" data-select-category="মেমোরি কার্ড"><span>💾</span><b>মেমোরি কার্ড</b><small>Memory ও storage</small></a>
-    <a href="#products" data-select-category="মোবাইল স্ট্যান্ড"><span>📐</span><b>মোবাইল স্ট্যান্ড</b><small>Holder ও stand</small></a>
-    <a href="#products" data-select-category="কার চার্জার"><span>🚗</span><b>কার চার্জার</b><small>Car charging accessories</small></a>
-    <a href="#products" data-select-category="অন্যান্য অ্যাকসেসরিজ"><span>🛍️</span><b>অন্যান্য অ্যাকসেসরিজ</b><small>আরও দরকারি পার্টস</small></a>
-    <a href="#products" data-select-category="মোবাইল অ্যাকসেসরিজ"><span>🧩</span><b>সব মোবাইল অ্যাকসেসরিজ</b><small>সম্পূর্ণ অ্যাকসেসরিজ ক্যাটালগ</small></a>
-   </div>
+   <div class="desktop-category-grid" id="desktopCategoryGrid"></div>
   </section>
   <section id="products">
   <div class="section-head"><div><h2>সব মোবাইল অ্যাকসেসরিজ</h2><p class="sub">All Accessories Available — পণ্য দেখুন, সার্চ করুন এবং কার্টে যোগ করুন</p></div></div>
@@ -243,7 +242,7 @@ body.site-products-first .site-layout{display:block}body.site-products-first .si
 <section id="contact" style="margin-top:28px" class="contact"><div><h2 style="margin:0">শিবম নেটওয়ার্ক</h2><p>যোগাযোগ: দেবাশিস কর্মকার<br>ঠিকানা: ফুলবাড়িয়া, জাদবগঞ্জ, গড়বেতা, পশ্চিম মেদিনীপুর, পশ্চিমবঙ্গ – 721127<br>WhatsApp: 6294701353</p></div><a class="btn" href="https://wa.me/916294701353" target="_blank" rel="noopener">এখনই যোগাযোগ করুন</a></section>
 </div></div></main>
 
-<footer class="footer">© শিবম নেটওয়ার্ক • আপনার আপনজনের দোকান · <a href="#shoppingPolicies">শপিং ও গোপনীয়তা নীতি</a></footer>
+<footer class="footer">© শিবম নেটওয়ার্ক • আপনার আপনজনের দোকান · <a href="#shoppingPolicies">শপিং ও গোপনীয়তা নীতি</a><div class="app-download-footer"><span>📱 Shivam Network Android App</span><a id="downloadAndroidApk" href="https://github.com/debasiskarmakar19-hash/shivam-network/releases/download/v1.0.9/ShivamNetwork-1.0.9-release.apk" target="_blank" rel="noopener">⬇ Download App</a></div></footer>
 <a class="float" href="https://wa.me/916294701353" target="_blank" rel="noopener">WhatsApp</a>
 <script>
 "use strict";
@@ -304,24 +303,36 @@ function categoryMatches(productCategory,selected){const p=displayCategory(produ
 function renderCategories(){
  const counts={};
  products.forEach(p=>{const label=displayCategory(p.category);counts[label]=(counts[label]||0)+1});
- const names=[...new Set([...STORE_CATEGORIES,...Object.keys(counts).filter(n=>!STORE_CATEGORIES.includes(n))])];
+ const names=Object.keys(counts).sort((a,b)=>a.localeCompare(b,"bn"));
  document.getElementById("allCount").textContent=products.length;
  const allButton='<button class="'+(category==="all"?"active":"")+'" data-cat="all">🏠 '+tr("সব পণ্য")+' <span class="cat-count">'+products.length+'</span></button>';
  const categoryButtons=names.map(n=>'<button class="'+(category===n?"active":"")+'" data-cat="'+escapeHTML(n)+'">'+iconFor(n)+' '+escapeHTML(n)+' <span class="cat-count">'+(counts[n]||0)+'</span></button>').join("");
  document.getElementById("filters").innerHTML=allButton+categoryButtons;
+ const hub=document.getElementById("desktopCategoryGrid");
+ if(hub)hub.innerHTML=names.map(n=>'<a href="#products" data-select-category="'+escapeHTML(n)+'"><span>'+iconFor(n)+'</span><b>'+escapeHTML(n)+'</b><small>'+counts[n]+'টি পণ্য দেখুন</small></a>').join("");
 }
 function renderPagination(total){const nav=document.getElementById("productPagination");if(nav)nav.textContent=total?"মোট "+total+"টি পণ্য দেখানো হচ্ছে":"";}
+function renderProductCard(p){
+ const image=p.image&&/^(https?:\/\/|data:image\/jpeg;base64,)/i.test(p.image)?'<img src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" style="width:100%;height:112px;object-fit:contain;border-radius:13px;background:#f7f8ff">':'<div class="product-icon" aria-hidden="true">'+iconFor(p.cat)+'</div>';
+ const stockText=p.stock>0?tr('স্টক: ')+p.stock:tr('স্টক নেই');
+ const disabled=p.stock<=0?'disabled':'';
+ return '<article class="card">'+image+'<span class="tag">'+escapeHTML(displayCategory(p.category||categoryLabels[p.cat]))+'</span><h3>'+escapeHTML(p.name)+'</h3><p>'+escapeHTML(displayDescription(p))+'</p><p style="margin-top:8px;color:#18233d;font-weight:800">₹'+Number(p.price||0).toLocaleString("en-IN")+(p.mrp>p.price?' <del style="font-size:12px;color:#75819a;font-weight:500">₹'+Number(p.mrp).toLocaleString("en-IN")+'</del>':"")+'</p><p class="note">'+stockText+'</p>'+(p.shopVerified?'<p class="note" style="color:#167345;font-weight:700">✓ দোকান থেকে তথ্য যাচাই করা হয়েছে</p>':"")+'<button class="btn ghost" data-details="'+escapeHTML(p.id)+'" style="width:100%;margin-top:8px">বিস্তারিত দেখুন</button><button class="btn blue" data-add="'+escapeHTML(p.id)+'" '+disabled+'>'+tr('কার্টে যোগ করুন')+'</button><button class="btn buy-now" data-buy="'+escapeHTML(p.id)+'" '+disabled+'>এখনই কিনুন</button></article>';
+}
 function render(){
  const q=document.getElementById("search").value.trim().toLocaleLowerCase();
- const settings=window.__siteSettings||{},list=products.filter(p=>(settings.showOutOfStock===true||p.stock>0)&&categoryMatches(p.category,category)&&(p.name+" "+p.desc+" "+p.category).toLocaleLowerCase().includes(q));if(settings.sortOrder==="price-low")list.sort((a,b)=>a.price-b.price);else if(settings.sortOrder==="price-high")list.sort((a,b)=>b.price-a.price);else if(settings.sortOrder==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"bn"));
- const totalPages=1;currentPage=1;const pageItems=list;
- grid.innerHTML=pageItems.length?pageItems.map(p=>{
-  const image=p.image&&/^(https?:\/\/|data:image\/jpeg;base64,)/i.test(p.image)?'<img src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" style="width:100%;height:112px;object-fit:contain;border-radius:13px;background:#f7f8ff">':'<div class="product-icon" aria-hidden="true">'+iconFor(p.cat)+'</div>';
-  const stockText=p.stock>0?tr('স্টক: ')+p.stock:tr('স্টক নেই');
-  const disabled=p.stock<=0?'disabled':'';
-  return '<article class="card">'+image+'<span class="tag">'+escapeHTML(displayCategory(p.category||categoryLabels[p.cat]))+'</span><h3>'+escapeHTML(p.name)+'</h3><p>'+escapeHTML(displayDescription(p)) +'</p><p style="margin-top:8px;color:#18233d;font-weight:800">₹'+Number(p.price||0).toLocaleString("en-IN")+(p.mrp>p.price?' <del style="font-size:12px;color:#75819a;font-weight:500">₹'+Number(p.mrp).toLocaleString("en-IN")+'</del>':"")+'</p><p class="note">'+stockText+'</p>'+(p.shopVerified?'<p class="note" style="color:#167345;font-weight:700">✓ দোকান থেকে তথ্য যাচাই করা হয়েছে</p>':"")+'<button class="btn ghost" data-details="'+escapeHTML(p.id)+'" style="width:100%;margin-top:8px">বিস্তারিত দেখুন</button><button class="btn blue" data-add="'+escapeHTML(p.id)+'" '+disabled+'>'+tr('কার্টে যোগ করুন')+'</button><button class="btn buy-now" data-buy="'+escapeHTML(p.id)+'" '+disabled+'>এখনই কিনুন</button></article>';
- }).join(""):'<div class="empty">'+(list.length?"এই পাতায় পণ্য নেই।":tr('এখনও কোনো পণ্য যোগ করা হয়নি।'))+'</div>';
- renderPagination(list.length,totalPages);
+ const settings=window.__siteSettings||{},list=products.filter(p=>(settings.showOutOfStock===true||p.stock>0)&&categoryMatches(p.category,category)&&(p.name+" "+p.desc+" "+p.category).toLocaleLowerCase().includes(q));
+ if(settings.sortOrder==="price-low")list.sort((a,b)=>a.price-b.price);else if(settings.sortOrder==="price-high")list.sort((a,b)=>b.price-a.price);else if(settings.sortOrder==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"bn"));
+ currentPage=1;
+ if(category==="all"&&!q&&list.length){
+  const groups=new Map();
+  list.forEach(p=>{const name=displayCategory(p.category);if(!groups.has(name))groups.set(name,[]);groups.get(name).push(p)});
+  grid.classList.add("category-groups");
+  grid.innerHTML=[...groups.entries()].map(([name,items])=>'<section class="category-products-group"><div class="category-products-heading"><div><h3>'+iconFor(name)+' '+escapeHTML(name)+'</h3><small>'+items.length+'টি পণ্য</small></div><button type="button" data-select-category="'+escapeHTML(name)+'">সব দেখুন →</button></div><div class="category-products-grid">'+items.map(renderProductCard).join("")+'</div></section>').join("");
+ }else{
+  grid.classList.remove("category-groups");
+  grid.innerHTML=list.length?list.map(renderProductCard).join(""):'<div class="empty">'+tr('এখনও কোনো পণ্য যোগ করা হয়নি।')+'</div>';
+ }
+ renderPagination(list.length);
  renderCart();
  renderCategories();
 }
@@ -686,4 +697,4 @@ document.getElementById("appOrdersNav")?.addEventListener("click",()=>window.ope
   });
 })();
 </script>
-<button id="siteShareButton" type="button">🔗 শেয়ার করুন</button><script>(async()=>{const d={siteName:"Shivam Network",heroEnabled:false,categoryHubEnabled:false,trustCardsEnabled:false,sidebarEnabled:false,showOutOfStock:false,productsPerRow:4,sortOrder:"newest",heroTitle:"",heroText:"",primaryColor:"#2858d8",accentColor:"#ffbd55",shareEnabled:true};let s={...d};try{const settingsApiBase=location.hostname==="shivam-network-admin-test.onrender.com"?location.origin:"https://shivam-network-backend.onrender.com";const r=await fetch(settingsApiBase+"/api/site-settings",{cache:"no-store"});if(r.ok)s={...d,...await r.json()}}catch(e){}window.__siteSettings=s;const b=document.body;b.classList.add("site-products-first");b.classList.toggle("site-hide-hero",!s.heroEnabled);b.classList.toggle("site-hide-category-hub",!s.categoryHubEnabled);b.classList.toggle("site-hide-trust",!s.trustCardsEnabled);b.classList.toggle("site-show-sidebar",!!s.sidebarEnabled);document.documentElement.style.setProperty("--blue",s.primaryColor);document.documentElement.style.setProperty("--gold",s.accentColor);document.documentElement.style.setProperty("--product-columns",String([2,3,4,5,6].includes(Number(s.productsPerRow))?Number(s.productsPerRow):4));const h=document.querySelector(".hero h1"),p=document.querySelector(".hero p");if(h&&s.heroTitle)h.textContent=s.heroTitle;if(p&&s.heroText)p.textContent=s.heroText;if(typeof render==="function")render();const share=document.getElementById("siteShareButton");share.hidden=s.shareEnabled===false;share.addEventListener("click",async()=>{const data={title:s.siteName||"Shivam Network",text:"Shivam Network — আমাদের অনলাইন শপ দেখুন",url:location.origin+"/"};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(data.url);alert("ওয়েবসাইটের লিংক কপি হয়েছে। WhatsApp বা Gmail-এ পেস্ট করে শেয়ার করুন।")}else window.prompt("ওয়েবসাইটের লিংক কপি করুন",data.url)}catch(e){if(e.name!=="AbortError")alert("শেয়ার করা যায়নি। "+data.url)}})})();</script></body></html>
+<button id="siteShareButton" type="button">🔗 শেয়ার করুন</button><script>(async()=>{const d={siteName:"Shivam Network",heroEnabled:false,categoryHubEnabled:false,trustCardsEnabled:false,sidebarEnabled:false,showOutOfStock:false,productsPerRow:4,sortOrder:"newest",heroTitle:"",heroText:"",primaryColor:"#2858d8",accentColor:"#ffbd55",shareEnabled:true};let s={...d};try{const settingsApiBase=location.hostname==="shivam-network-admin-test.onrender.com"?location.origin:"https://shivam-network-backend.onrender.com";const r=await fetch(settingsApiBase+"/api/site-settings",{cache:"no-store"});if(r.ok)s={...d,...await r.json()}}catch(e){}window.__siteSettings=s;const b=document.body;b.classList.add("site-products-first");b.classList.toggle("site-hide-hero",!s.heroEnabled);b.classList.remove("site-hide-category-hub");b.classList.toggle("site-hide-trust",!s.trustCardsEnabled);b.classList.toggle("site-show-sidebar",!!s.sidebarEnabled);document.documentElement.style.setProperty("--blue",s.primaryColor);document.documentElement.style.setProperty("--gold",s.accentColor);document.documentElement.style.setProperty("--product-columns",String([2,3,4,5,6].includes(Number(s.productsPerRow))?Number(s.productsPerRow):4));const h=document.querySelector(".hero h1"),p=document.querySelector(".hero p");if(h&&s.heroTitle)h.textContent=s.heroTitle;if(p&&s.heroText)p.textContent=s.heroText;if(typeof render==="function")render();const share=document.getElementById("siteShareButton");share.hidden=s.shareEnabled===false;share.addEventListener("click",async()=>{const data={title:s.siteName||"Shivam Network",text:"Shivam Network — আমাদের অনলাইন শপ দেখুন",url:location.origin+"/"};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(data.url);alert("ওয়েবসাইটের লিংক কপি হয়েছে। WhatsApp বা Gmail-এ পেস্ট করে শেয়ার করুন।")}else window.prompt("ওয়েবসাইটের লিংক কপি করুন",data.url)}catch(e){if(e.name!=="AbortError")alert("শেয়ার করা যায়নি। "+data.url)}})})();</script></body></html>
