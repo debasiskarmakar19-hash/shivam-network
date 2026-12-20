@@ -88,21 +88,21 @@ jobs:
           unzip -t "$APK"
           unzip -t "$AAB"
           BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
-          "$BUILD_TOOLS/aapt" dump badging "$APK" | grep -F "package: name='com.shivamnetwork.app' versionCode='10' versionName='1.0.9'"
+          "$BUILD_TOOLS/aapt" dump badging "$APK" | grep -F "package: name='com.shivamnetwork.app' versionCode='11' versionName='1.1.0'"
           "$BUILD_TOOLS/apksigner" verify --verbose "$APK"
           jarsigner -verify "$AAB"
           unzip -l "$APK" | grep -E 'classes.dex|AndroidManifest.xml'
           unzip -l "$AAB" | grep -E 'BundleConfig.pb|base/manifest/AndroidManifest.xml'
           mkdir -p release
-          cp "$APK" release/ShivamNetwork-1.0.9-release.apk
-          cp "$AAB" release/ShivamNetwork-1.0.9-release.aab
-          sha256sum release/ShivamNetwork-1.0.9-release.apk release/ShivamNetwork-1.0.9-release.aab > release/SHA256SUMS.txt
+          cp "$APK" release/ShivamNetwork-1.1.0-release.apk
+          cp "$AAB" release/ShivamNetwork-1.1.0-release.aab
+          sha256sum release/ShivamNetwork-1.1.0-release.apk release/ShivamNetwork-1.1.0-release.aab > release/SHA256SUMS.txt
           ls -lh release/
 
       - name: Upload signed APK and AAB for direct download
         uses: actions/upload-artifact@v4
         with:
-          name: ShivamNetwork-APK-AAB-v1.0.9-release
+          name: ShivamNetwork-APK-AAB-v1.1.0-release
           path: release/*
           if-no-files-found: error
           retention-days: 30
