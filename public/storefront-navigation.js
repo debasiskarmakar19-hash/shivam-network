@@ -1,6 +1,8 @@
 /* Public customer website navigation. All tabs lead to existing working storefront sections. */
 document.addEventListener("DOMContentLoaded",()=>{
  const appMode=document.documentElement.classList.contains("app-mode");
+ const v3Styles=document.getElementById("storefrontV3Styles");
+ if(!appMode&&v3Styles)v3Styles.media="all";
  if(appMode)return;
  const panel=document.getElementById("accountPanel");
  const navItems=[...document.querySelectorAll(".app-nav-item")];
