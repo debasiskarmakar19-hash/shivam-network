@@ -68,4 +68,11 @@ assert.ok(adminJs.includes('api("/api/admin/site-settings")'), "Admin settings m
 assert.ok(serverJs.includes('app.put("/api/admin/site-settings"') && serverJs.includes('app.get("/api/site-settings"'), "Public and protected website settings APIs are missing.");
 assert.ok(site.includes('id="siteShareButton"') && site.includes("navigator.share"), "Customer website share action is missing.");
 assert.ok(site.includes("site-products-first") && site.includes("--product-columns"), "Product-first responsive storefront layout is missing.");
+assert.ok(site.includes('id="storefrontV3Styles" href="/storefront-v3.css?v=1" media="not all"'), "Compact customer storefront stylesheet must load only outside Android app mode.");
+assert.ok(site.includes('src="/storefront-navigation.js?v=1"'), "Customer bottom navigation script must be loaded.");
+assert.equal(read("storefront-v3.css"), read("public/storefront-v3.css"), "Root and public storefront v3 styles must stay identical.");
+assert.equal(read("storefront-navigation.js"), read("public/storefront-navigation.js"), "Root and public navigation scripts must stay identical.");
+assert.ok(read("storefront-v3.css").includes(".category-products-grid{display:grid;grid-template-columns:repeat(5"), "Compact category product layout is missing.");
+assert.ok(read("storefront-navigation.js").includes('getElementById("appOrdersNav")'), "Customer orders navigation is missing.");
+
 console.log("Shivam Network checks passed: storefront sync, DOM references, JavaScript syntax, policy, local delivery, service options and order validation.");
