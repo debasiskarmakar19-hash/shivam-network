@@ -576,8 +576,8 @@ function syncAccountScreen(){
 function lockAppGate(){
  if(!APP_MODE||!accountPanel)return;
  appProfileOpen=false;
- document.body.classList.remove("app-locked");
- accountPanel.classList.remove("app-login-gate");
+ document.body.classList.add("app-locked");
+ accountPanel.classList.add("app-login-gate");
  document.getElementById("accountLogin").hidden=false;
  document.getElementById("profileArea").hidden=true;
  syncAccountScreen();
@@ -621,8 +621,12 @@ document.getElementById("sidebarAccountLink")?.addEventListener("click",e=>{
 });
 if(APP_MODE){
  const note=document.querySelector("#accountLogin > .note");
- if(note)note.textContent="আপনার অ্যাকাউন্টে লগইন করুন অথবা নতুন অ্যাকাউন্ট খুলুন।";
- accountPanel.hidden=true;
+ if(note)note.textContent="আপনার মোবাইল নম্বর দিয়ে OTP যাচাই করে অ্যাপে প্রবেশ করুন।";
+ document.body.classList.add("app-locked");
+ accountPanel.classList.add("app-login-gate");
+ accountPanel.hidden=false;
+ document.getElementById("accountLogin").hidden=false;
+ document.getElementById("profileArea").hidden=true;
  accountSubmenu.hidden=true;
  syncAccountScreen();
 }
