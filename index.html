@@ -322,7 +322,7 @@ function renderProductCard(p){
 }
 function render(){
  const q=document.getElementById("search").value.trim().toLocaleLowerCase();
- const settings=window.__siteSettings||{},list=products.filter(p=>(settings.showOutOfStock===true||p.stock>0)&&categoryMatches(p.category,category)&&(p.name+" "+p.desc+" "+p.category).toLocaleLowerCase().includes(q));
+ const settings=window.__siteSettings||{},list=products.filter(p=>categoryMatches(p.category,category)&&(p.name+" "+p.desc+" "+p.category).toLocaleLowerCase().includes(q));
  if(settings.sortOrder==="price-low")list.sort((a,b)=>a.price-b.price);else if(settings.sortOrder==="price-high")list.sort((a,b)=>b.price-a.price);else if(settings.sortOrder==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"bn"));
  currentPage=1;
  if(category==="all"&&!q&&list.length){
