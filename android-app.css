@@ -449,3 +449,80 @@ html.app-mode body.app-page-cart #cartPanel{display:block!important;grid-column:
 html.app-mode body.app-page-cart #checkoutPanel[hidden]{display:none!important}
 html.app-mode body.app-page-cart #checkoutPanel:not([hidden]){display:block!important;grid-column:1/-1}
 html.app-mode body.app-page-cart #cartPanel{scroll-margin-top:10px;scroll-margin-bottom:90px}
+
+
+/* Final Android storefront repair: restore menu, compact product grid and fixed tabs. */
+html.app-mode .flip-header .flip-head-inner{display:grid!important;grid-template-columns:40px minmax(0,1fr) auto!important;align-items:center!important}
+html.app-mode .flip-header .menu-toggle{display:flex!important;visibility:visible!important;grid-column:1!important;grid-row:1!important;width:40px!important;height:40px!important;min-width:40px!important;align-items:center!important;justify-content:center!important;z-index:95!important}
+html.app-mode .flip-header .brand{grid-column:2!important;grid-row:1!important;min-width:0!important}
+html.app-mode .flip-header .flip-actions{grid-column:3!important;grid-row:1!important;display:flex!important;align-items:center!important;min-width:0!important}
+html.app-mode .flip-search{grid-column:1/-1!important;grid-row:2!important}
+html.app-mode .site-sidebar{z-index:230!important}
+html.app-mode body.menu-open:after{z-index:220!important}
+html.app-mode .app-bottom-nav{
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+ transform:none!important;width:100%!important;max-width:none!important;
+ min-height:66px!important;height:auto!important;z-index:300!important;
+ margin:0!important;padding:5px 5px calc(5px + env(safe-area-inset-bottom))!important;
+ border:0!important;border-top:1px solid #e2e8f0!important;border-radius:14px 14px 0 0!important;
+ background:#fff!important;box-shadow:0 -4px 18px #10234b18!important;
+}
+html.app-mode .app-nav-item{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;min-height:48px!important;padding:4px 2px!important;
+ border:0!important;border-radius:10px!important;background:transparent!important;color:#65738a!important;
+ text-decoration:none!important;gap:3px!important;overflow:visible!important;
+}
+html.app-mode .app-nav-item>span{display:block!important;font-size:20px!important;line-height:1.1!important}
+html.app-mode .app-nav-item small{display:block!important;font-size:10px!important;line-height:1.2!important;white-space:nowrap!important}
+html.app-mode .app-nav-item.active{background:#edf4ff!important;color:#1459bd!important}
+html.app-mode .app-nav-item b{position:absolute!important;top:1px!important;right:calc(50% - 23px)!important}
+html.app-mode body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+html.app-mode .footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))!important}
+
+/* Compact marketplace cards: show more products without hiding Buy Now. */
+html.app-mode #productGrid.category-groups{display:block!important}
+html.app-mode .category-products-group{display:block!important;margin:0 0 12px!important;padding:9px!important;border:1px solid #e4eaf3!important;border-radius:12px!important;background:#fff!important}
+html.app-mode .category-products-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0 0 8px!important}
+html.app-mode .category-products-heading h3{font-size:14px!important;line-height:1.3!important;margin:0!important}
+html.app-mode .category-products-heading small{font-size:10px!important}
+html.app-mode .category-products-heading button{min-height:32px!important;padding:6px 9px!important;font-size:10px!important}
+html.app-mode .category-products-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+html.app-mode .category-products-grid .card,
+html.app-mode #productGrid:not(.category-groups)>.card{
+ display:flex!important;flex-direction:column!important;min-width:0!important;
+ padding:7px!important;border:1px solid #e6ebf3!important;border-radius:10px!important;
+ background:#fff!important;box-shadow:0 2px 8px #172b4b0b!important;overflow:hidden!important;
+}
+html.app-mode .category-products-grid .card img,
+html.app-mode .category-products-grid .card .product-icon,
+html.app-mode #productGrid:not(.category-groups)>.card img,
+html.app-mode #productGrid:not(.category-groups)>.card .product-icon{
+ display:block!important;width:100%!important;height:clamp(92px,27vw,116px)!important;min-height:92px!important;
+ max-height:116px!important;object-fit:contain!important;padding:5px!important;
+ background:#f7f9fd!important;border-radius:8px!important;
+}
+html.app-mode .category-products-grid .card .tag,
+html.app-mode #productGrid:not(.category-groups)>.card .tag{font-size:9px!important;line-height:1.25!important;padding:3px 5px!important;margin-top:5px!important}
+html.app-mode .category-products-grid .card h3,
+html.app-mode #productGrid:not(.category-groups)>.card h3{font-size:11px!important;line-height:1.35!important;min-height:30px!important;margin:5px 0 3px!important;overflow-wrap:anywhere!important}
+html.app-mode .category-products-grid .card p,
+html.app-mode #productGrid:not(.category-groups)>.card p{font-size:10px!important;line-height:1.35!important;min-height:0!important;margin:3px 0!important}
+html.app-mode .category-products-grid .card .btn,
+html.app-mode #productGrid:not(.category-groups)>.card .btn{
+ display:block!important;width:100%!important;min-height:32px!important;height:auto!important;
+ margin:4px 0 0!important;padding:6px 4px!important;border-radius:7px!important;
+ font-size:10px!important;line-height:1.25!important;white-space:normal!important;
+}
+html.app-mode .category-products-grid .card .buy-now,
+html.app-mode #productGrid:not(.category-groups)>.card .buy-now{background:#fb641b!important;color:#fff!important}
+html.app-mode body.app-page-products .category-products-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(min-width:520px){
+ html.app-mode .category-products-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html.app-mode #productGrid:not(.category-groups){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(min-width:760px){
+ html.app-mode .category-products-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ html.app-mode #productGrid:not(.category-groups){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
