@@ -11,7 +11,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/app-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/android-app.css">
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="/i18n.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="/i18n.js?v=20261220-settings"></script>
 <meta name="description" content="শিবম নেটওয়ার্ক — মোবাইল অ্যাকসেসরিজের অনলাইন ক্যাটালগ, অর্ডার অনুরোধ, ফুলবাড়িয়া ও গড়বেতায় লোকাল ডেলিভারি এবং মোবাইল/কম্পিউটার সার্ভিস।">
 <title>শিবম নেটওয়ার্ক | মোবাইল শপ ও রিপেয়ারিং</title>
 <style>
@@ -127,7 +127,26 @@ html.app-mode .flip-header{top:0;transition:top .22s ease;will-change:top}
 html.app-mode body.app-scroll-hidden .flip-header{top:-135px}
 @media(prefers-reduced-motion:reduce){html.app-mode .flip-header{transition:none}}
 
-</style>
+
+/* Desktop-first category directory: separate tiles for each accessory type */
+.desktop-category-hub{background:#fff;border:1px solid #e5e7eb;padding:20px;margin:18px 0 24px;box-shadow:0 1px 4px #0000000a}
+.category-hub-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.category-hub-heading h2{font-size:23px;margin:0;color:#172337}
+.category-hub-heading p{margin:5px 0 0;color:#68748c;font-size:13px}
+.category-hub-heading>a{color:#2874f0;text-decoration:none;font-size:13px;font-weight:800}
+.desktop-category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.desktop-category-grid a{min-height:132px;padding:15px 12px;border:1px solid #e8ebf0;border-radius:6px;background:linear-gradient(180deg,#fff,#fafcff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.desktop-category-grid a:hover{transform:translateY(-3px);border-color:#2874f0;box-shadow:0 6px 18px #2874f01a}
+.desktop-category-grid a>span{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#eef4ff;font-size:27px}
+.desktop-category-grid a>b{font-size:14px;color:#172337;line-height:1.35}
+.desktop-category-grid a>small{font-size:11px;color:#68748c;line-height:1.35}
+@media(max-width:1100px){.desktop-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){.desktop-category-hub{padding:14px;margin:12px 0 18px}.desktop-category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.desktop-category-grid a{min-height:112px;padding:10px 6px}}
+@media(max-width:560px){.desktop-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.desktop-category-grid a>span{width:44px;height:44px;font-size:23px}.desktop-category-grid a>b{font-size:13px}}
+
+
+/* Admin-managed homepage layout */
+body.site-products-first .site-layout{display:block}body.site-products-first .site-sidebar{display:none}body.site-products-first .site-content{display:flex;flex-direction:column}body.site-products-first #products{order:-1;width:100%;margin-top:12px}body.site-products-first .grid{grid-template-columns:repeat(var(--product-columns,4),minmax(0,1fr))}body.site-hide-hero .hero,body.site-hide-hero .offer-ribbon{display:none!important}body.site-hide-category-hub .desktop-category-hub,body.site-hide-category-hub .accessories-head,body.site-hide-category-hub .feature-catalog{display:none!important}body.site-hide-trust .trust{display:none!important}body.site-show-sidebar .site-sidebar{display:block!important}#siteShareButton{position:fixed;right:18px;top:88px;z-index:20;border:0;border-radius:999px;padding:12px 18px;background:#16a34a;color:white;font-weight:800;box-shadow:0 5px 18px #0003;cursor:pointer}@media(max-width:850px){body.site-products-first .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#siteShareButton{top:auto;bottom:78px}}</style>
 </head>
 <body>
 <header class="top flip-header">
@@ -155,6 +174,26 @@ html.app-mode body.app-scroll-hidden .flip-header{top:-135px}
 <nav class="shop-nav flip-category-strip"><a href="#products">🏷️ শপিং</a><a href="#products">📱 মোবাইল অ্যাকসেসরিজ</a><a href="#products">🎧 হেডফোন ও অডিও</a><a href="#products">🔌 চার্জার ও কেবল</a><a href="#services">🛠️ সার্ভিসিং</a><a href="#contact">📍 দোকানের ঠিকানা</a></nav>
 <main class="wrap"><div class="site-layout"><aside class="site-sidebar" id="siteSidebar"><div class="sidebar-head"><strong>☰ প্রধান মেনু</strong><button type="button" id="closeMenu" aria-label="মেনু বন্ধ করুন">✕</button></div><nav class="site-main-nav" aria-label="প্রধান মেনু"><button type="button" class="sidebar-account-toggle" id="sidebarAccountLink" aria-expanded="false" aria-controls="accountSubmenu">👤 আমার অ্যাকাউন্ট <span class="account-chevron" aria-hidden="true">⌄</span></button><nav id="accountSubmenu" class="account-submenu" aria-label="আমার অ্যাকাউন্টের অপশন" hidden></nav><a href="#home">🏠 হোম</a><a href="#products" data-select-category="মোবাইল ফোন">📱 মোবাইল ফোন</a><a href="#products" data-select-category="মোবাইল অ্যাকসেসরিজ">🛍️ মোবাইল অ্যাকসেসরিজ</a><a href="#services">🛠️ মোবাইল রিপেয়ারিং</a><a href="#orderForm">🧾 অর্ডার / কার্ট</a><a href="#contact">📍 যোগাযোগ</a></nav><h3 class="side-cat-title">🗂️ পণ্যের ক্যাটাগরি</h3><nav id="filters" class="site-category-nav" aria-label="পণ্যের ক্যাটাগরি"><button class="active" data-cat="all">সব পণ্য <span class="cat-count" id="allCount">0</span></button></nav></aside><div class="site-content">
  <section class="trust"><div>🎧 মোবাইল অ্যাকসেসরিজ<span>সব ধরনের দৈনন্দিন অ্যাকসেসরিজ</span></div><div>🔌 চার্জার ও কেবল<span>চার্জার, ডেটা কেবল ও অ্যাডাপ্টার</span></div><div>🛠️ রিপেয়ারিং সার্ভিস<span>মোবাইল ও কম্পিউটার সার্ভিসিং</span></div></section>
+  <section class="desktop-category-hub" aria-label="শপিং ক্যাটাগরি">
+   <div class="category-hub-heading"><div><h2>Shop by Category</h2><p>আপনার প্রয়োজনীয় পণ্যটি ক্যাটাগরি থেকে বেছে নিন</p></div><a href="#products" data-select-category="all">সব পণ্য দেখুন →</a></div>
+   <div class="desktop-category-grid">
+    <a href="#products" data-select-category="মোবাইল ফোন"><span>📱</span><b>মোবাইল ফোন</b><small>স্মার্টফোন ও হ্যান্ডসেট</small></a>
+    <a href="#products" data-select-category="চার্জার"><span>🔌</span><b>চার্জার</b><small>ফাস্ট চার্জার ও অ্যাডাপ্টার</small></a>
+    <a href="#products" data-select-category="ডেটা কেবল"><span>🔗</span><b>ডেটা কেবল</b><small>USB, Type-C ও Lightning</small></a>
+    <a href="#products" data-select-category="হেডফোন ও ইয়ারফোন"><span>🎧</span><b>হেডফোন ও ইয়ারফোন</b><small>Wired headphone ও earphone</small></a>
+    <a href="#products" data-select-category="TWS ইয়ারবাডস"><span>🎵</span><b>TWS ইয়ারবাডস</b><small>Wireless earbuds</small></a>
+    <a href="#products" data-select-category="ব্লুটুথ স্পিকার"><span>🔊</span><b>ব্লুটুথ স্পিকার</b><small>Portable speakers</small></a>
+    <a href="#products" data-select-category="মোবাইল কভার"><span>📱</span><b>মোবাইল কভার</b><small>Back cover ও case</small></a>
+    <a href="#products" data-select-category="টেম্পার্ড গ্লাস"><span>🛡️</span><b>টেম্পার্ড গ্লাস</b><small>Screen guard ও protector</small></a>
+    <a href="#products" data-select-category="পাওয়ার ব্যাংক"><span>🔋</span><b>পাওয়ার ব্যাংক</b><small>Portable charging</small></a>
+    <a href="#products" data-select-category="OTG ও অ্যাডাপ্টার"><span>🔁</span><b>OTG ও অ্যাডাপ্টার</b><small>OTG, converter ও adapter</small></a>
+    <a href="#products" data-select-category="মেমোরি কার্ড"><span>💾</span><b>মেমোরি কার্ড</b><small>Memory ও storage</small></a>
+    <a href="#products" data-select-category="মোবাইল স্ট্যান্ড"><span>📐</span><b>মোবাইল স্ট্যান্ড</b><small>Holder ও stand</small></a>
+    <a href="#products" data-select-category="কার চার্জার"><span>🚗</span><b>কার চার্জার</b><small>Car charging accessories</small></a>
+    <a href="#products" data-select-category="অন্যান্য অ্যাকসেসরিজ"><span>🛍️</span><b>অন্যান্য অ্যাকসেসরিজ</b><small>আরও দরকারি পার্টস</small></a>
+    <a href="#products" data-select-category="মোবাইল অ্যাকসেসরিজ"><span>🧩</span><b>সব মোবাইল অ্যাকসেসরিজ</b><small>সম্পূর্ণ অ্যাকসেসরিজ ক্যাটালগ</small></a>
+   </div>
+  </section>
   <section id="products">
   <div class="section-head"><div><h2>সব মোবাইল অ্যাকসেসরিজ</h2><p class="sub">All Accessories Available — পণ্য দেখুন, সার্চ করুন এবং কার্টে যোগ করুন</p></div></div>
   <div class="grid" id="productGrid"></div><nav id="productPagination" class="product-pagination" aria-label="পণ্যের পৃষ্ঠা"></nav>
@@ -232,13 +271,34 @@ let category="all";
 const grid=document.getElementById("productGrid");
 const categoryLabels={};
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function mapCategory(v){return String(v||"অন্যান্য").trim()||"অন্যান্য"}
+function displayCategory(value){
+ const raw=String(value||"অন্যান্য").trim().replace(/\s+/g," ");
+ const lower=raw.toLocaleLowerCase();
+ if(/torch|emergency.?light|টর্চ|ইমার্জেন্সি/.test(lower))return "টর্চ ও ইমার্জেন্সি লাইট";
+ if(/earbuds|tws|ইয়ারবাড/.test(lower))return "TWS ইয়ারবাডস";
+ if(/headphone|earphone|headset|হেডফোন|ইয়ারফোন/.test(lower))return "হেডফোন ও ইয়ারফোন";
+ if(/charger|চার্জার/.test(lower))return "চার্জার";
+ if(/data.?cable|ডেটা কেবল|কেবল/.test(lower))return "ডেটা কেবল";
+ if(/mobile.?accessor|মোবাইল অ্যাকসেসরিজ/i.test(raw))return "মোবাইল অ্যাকসেসরিজ";
+ if(/mobile.?phone|smartphone|handset|মোবাইল ফোন/i.test(raw))return "মোবাইল ফোন";
+ const cleaned=raw.replace(/\s*s$/i,"").trim();
+ return cleaned||"অন্যান্য";
+}
+function mapCategory(v){return displayCategory(v)}
+function displayDescription(product){
+ const name=String(product?.name||"").toLocaleLowerCase();
+ const description=String(product?.desc||"");
+ if(name.includes("20w fast usb charger")&&/earbud|earphone|headphone|playtime|hours/i.test(description)){
+  return "20W ফাস্ট USB চার্জার। কেনার আগে আপনার ডিভাইসের চার্জিং সাপোর্ট ও সামঞ্জস্য যাচাই করুন।";
+ }
+ return description;
+}
 function iconFor(cat){const s=String(cat).toLowerCase();if(/charge|cable|চার্জ|কেবল/.test(s))return "🔌";if(/audio|ear|head|অডিও|হেডফোন|ইয়ার/.test(s))return "🎧";if(/cover|glass|কভার|গ্লাস/.test(s))return "📱";if(/power|battery|পাওয়ার|ব্যাটারি/.test(s))return "🔋";if(/repair|সার্ভিস/.test(s))return "🛠️";return "🛍️"}
-const STORE_CATEGORIES=["মোবাইল ফোন","মোবাইল অ্যাকসেসরিজ","চার্জার","ডেটা কেবল","হেডফোন ও ইয়ারফোন","TWS ইয়ারবাডস","ব্লুটুথ স্পিকার","মোবাইল কভার","টেম্পার্ড গ্লাস","পাওয়ার ব্যাংক","OTG ও অ্যাডাপ্টার","মেমোরি কার্ড","মোবাইল স্ট্যান্ড","কার চার্জার","অন্যান্য অ্যাকসেসরিজ"];
-function categoryMatches(productCategory,selected){const p=String(productCategory||"").trim().toLocaleLowerCase(),c=String(selected||"").trim().toLocaleLowerCase();if(selected==="all")return true;if(selected==="মোবাইল অ্যাকসেসরিজ")return p!==""&&!["মোবাইল ফোন","mobile phone","smartphone","handset"].some(x=>p===x||p.includes(x));if(p===c||p.includes(c)||c.includes(p))return true;const aliases={"মোবাইল ফোন":["mobile phone","smartphone","handset","ফোন"],"চার্জার":["charger","চার্জিং"],"ডেটা কেবল":["data cable","cable","কেবল"],"হেডফোন ও ইয়ারফোন":["headphone","earphone","headset","হেডফোন","ইয়ারফোন"],"TWS ইয়ারবাডস":["tws","earbuds","ইয়ারবাড"],"ব্লুটুথ স্পিকার":["bluetooth speaker","speaker","স্পিকার"],"মোবাইল কভার":["cover","case","কভার"],"টেম্পার্ড গ্লাস":["tempered glass","screen guard","glass","গ্লাস"],"পাওয়ার ব্যাংক":["power bank","পাওয়ার ব্যাংক"],"OTG ও অ্যাডাপ্টার":["otg","adapter","অ্যাডাপ্টার"],"মেমোরি কার্ড":["memory card","sd card"],"মোবাইল স্ট্যান্ড":["mobile stand","holder","স্ট্যান্ড"],"কার চার্জার":["car charger"]};return (aliases[selected]||[]).some(a=>p.includes(a));}
+const STORE_CATEGORIES=["মোবাইল ফোন","মোবাইল অ্যাকসেসরিজ","চার্জার","ডেটা কেবল","হেডফোন ও ইয়ারফোন","TWS ইয়ারবাডস","ব্লুটুথ স্পিকার","মোবাইল কভার","টেম্পার্ড গ্লাস","পাওয়ার ব্যাংক","OTG ও অ্যাডাপ্টার","মেমোরি কার্ড","মোবাইল স্ট্যান্ড","কার চার্জার","অন্যান্য অ্যাকসেসরিজ","টর্চ ও ইমার্জেন্সি লাইট"];
+function categoryMatches(productCategory,selected){const p=displayCategory(productCategory).toLocaleLowerCase(),c=displayCategory(selected).toLocaleLowerCase();if(selected==="all")return true;if(selected==="মোবাইল অ্যাকসেসরিজ")return p!==""&&!["মোবাইল ফোন","mobile phone","smartphone","handset"].some(x=>p===x||p.includes(x));if(p===c||p.includes(c)||c.includes(p))return true;const aliases={"মোবাইল ফোন":["mobile phone","smartphone","handset","ফোন"],"চার্জার":["charger","চার্জিং"],"ডেটা কেবল":["data cable","cable","কেবল"],"হেডফোন ও ইয়ারফোন":["headphone","earphone","headset","হেডফোন","ইয়ারফোন"],"TWS ইয়ারবাডস":["tws","earbuds","ইয়ারবাড"],"ব্লুটুথ স্পিকার":["bluetooth speaker","speaker","স্পিকার"],"মোবাইল কভার":["cover","case","কভার"],"টেম্পার্ড গ্লাস":["tempered glass","screen guard","glass","গ্লাস"],"পাওয়ার ব্যাংক":["power bank","পাওয়ার ব্যাংক"],"OTG ও অ্যাডাপ্টার":["otg","adapter","অ্যাডাপ্টার"],"মেমোরি কার্ড":["memory card","sd card"],"মোবাইল স্ট্যান্ড":["mobile stand","holder","স্ট্যান্ড"],"কার চার্জার":["car charger"]};return (aliases[selected]||[]).some(a=>p.includes(a));}
 function renderCategories(){
  const counts={};
- products.forEach(p=>counts[p.category]=(counts[p.category]||0)+1);
+ products.forEach(p=>{const label=displayCategory(p.category);counts[label]=(counts[label]||0)+1});
  const names=[...new Set([...STORE_CATEGORIES,...Object.keys(counts).filter(n=>!STORE_CATEGORIES.includes(n))])];
  document.getElementById("allCount").textContent=products.length;
  const allButton='<button class="'+(category==="all"?"active":"")+'" data-cat="all">🏠 '+tr("সব পণ্য")+' <span class="cat-count">'+products.length+'</span></button>';
@@ -248,13 +308,13 @@ function renderCategories(){
 function renderPagination(total){const nav=document.getElementById("productPagination");if(nav)nav.textContent=total?"মোট "+total+"টি পণ্য দেখানো হচ্ছে":"";}
 function render(){
  const q=document.getElementById("search").value.trim().toLocaleLowerCase();
- const list=products.filter(p=>categoryMatches(p.category,category)&&(p.name+" "+p.desc+" "+p.category).toLocaleLowerCase().includes(q));
+ const settings=window.__siteSettings||{},list=products.filter(p=>(settings.showOutOfStock===true||p.stock>0)&&categoryMatches(p.category,category)&&(p.name+" "+p.desc+" "+p.category).toLocaleLowerCase().includes(q));if(settings.sortOrder==="price-low")list.sort((a,b)=>a.price-b.price);else if(settings.sortOrder==="price-high")list.sort((a,b)=>b.price-a.price);else if(settings.sortOrder==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"bn"));
  const totalPages=1;currentPage=1;const pageItems=list;
  grid.innerHTML=pageItems.length?pageItems.map(p=>{
   const image=p.image&&/^(https?:\/\/|data:image\/jpeg;base64,)/i.test(p.image)?'<img src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" style="width:100%;height:112px;object-fit:contain;border-radius:13px;background:#f7f8ff">':'<div class="product-icon" aria-hidden="true">'+iconFor(p.cat)+'</div>';
   const stockText=p.stock>0?tr('স্টক: ')+p.stock:tr('স্টক নেই');
   const disabled=p.stock<=0?'disabled':'';
-  return '<article class="card">'+image+'<span class="tag">'+escapeHTML(p.category||categoryLabels[p.cat])+'</span><h3>'+escapeHTML(p.name)+'</h3><p>'+escapeHTML(p.desc||"") +'</p><p style="margin-top:8px;color:#18233d;font-weight:800">₹'+Number(p.price||0).toLocaleString("en-IN")+(p.mrp>p.price?' <del style="font-size:12px;color:#75819a;font-weight:500">₹'+Number(p.mrp).toLocaleString("en-IN")+'</del>':"")+'</p><p class="note">'+stockText+'</p>'+(p.shopVerified?'<p class="note" style="color:#167345;font-weight:700">✓ দোকান থেকে তথ্য যাচাই করা হয়েছে</p>':"")+'<button class="btn ghost" data-details="'+escapeHTML(p.id)+'" style="width:100%;margin-top:8px">বিস্তারিত দেখুন</button><button class="btn blue" data-add="'+escapeHTML(p.id)+'" '+disabled+'>'+tr('কার্টে যোগ করুন')+'</button><button class="btn buy-now" data-buy="'+escapeHTML(p.id)+'" '+disabled+'>এখনই কিনুন</button></article>';
+  return '<article class="card">'+image+'<span class="tag">'+escapeHTML(displayCategory(p.category||categoryLabels[p.cat]))+'</span><h3>'+escapeHTML(p.name)+'</h3><p>'+escapeHTML(displayDescription(p)) +'</p><p style="margin-top:8px;color:#18233d;font-weight:800">₹'+Number(p.price||0).toLocaleString("en-IN")+(p.mrp>p.price?' <del style="font-size:12px;color:#75819a;font-weight:500">₹'+Number(p.mrp).toLocaleString("en-IN")+'</del>':"")+'</p><p class="note">'+stockText+'</p>'+(p.shopVerified?'<p class="note" style="color:#167345;font-weight:700">✓ দোকান থেকে তথ্য যাচাই করা হয়েছে</p>':"")+'<button class="btn ghost" data-details="'+escapeHTML(p.id)+'" style="width:100%;margin-top:8px">বিস্তারিত দেখুন</button><button class="btn blue" data-add="'+escapeHTML(p.id)+'" '+disabled+'>'+tr('কার্টে যোগ করুন')+'</button><button class="btn buy-now" data-buy="'+escapeHTML(p.id)+'" '+disabled+'>এখনই কিনুন</button></article>';
  }).join(""):'<div class="empty">'+(list.length?"এই পাতায় পণ্য নেই।":tr('এখনও কোনো পণ্য যোগ করা হয়নি।'))+'</div>';
  renderPagination(list.length,totalPages);
  renderCart();
@@ -295,7 +355,7 @@ function openProductDetails(id){
  const specs=Object.entries(p.specifications||{});
  const specHtml=specs.length?'<div class="product-detail-section"><h3>স্পেসিফিকেশন</h3><div class="product-detail-specs">'+specs.map(([k,v])=>'<div><b>'+escapeHTML(k)+'</b><br>'+escapeHTML(v)+'</div>').join("")+'</div></div>':"";
  const details=[["ব্র্যান্ড",p.brand],["মডেল",p.model],["SKU",p.sku],["রং",p.color],["ওয়ারেন্টি",p.warranty],["সামঞ্জস্য",p.compatibility],["ভ্যারিয়েন্ট",p.variantInfo],["রিটার্ন / রিপ্লেসমেন্ট",p.returnPolicy],["ডেলিভারি",p.deliveryInfo]].filter(x=>x[1]);
- box.innerHTML='<div class="product-details-layout"><div>'+image+thumbs+'</div><div><span class="tag">'+escapeHTML(p.category)+'</span><h2>'+escapeHTML(p.name)+'</h2>'+(p.shopVerified?'<p style="color:#167345;font-weight:750">✓ দোকান থেকে পণ্যের তথ্য যাচাই করা হয়েছে</p>':'')+'<p class="product-detail-price">₹'+Number(p.price).toLocaleString("en-IN")+(p.mrp>p.price?'<span class="product-detail-mrp">₹'+Number(p.mrp).toLocaleString("en-IN")+'</span>':"")+'</p><p class="note">'+(p.stock>0?'স্টকে আছে: '+p.stock+'টি':'এই মুহূর্তে স্টক নেই')+'</p><p>'+escapeHTML(p.desc)+'</p>'+(highlights?'<div class="product-detail-section"><h3>প্রধান বৈশিষ্ট্য</h3><ul>'+highlights+'</ul></div>':"")+specHtml+(details.length?'<div class="product-detail-section"><h3>আরও তথ্য</h3>'+details.map(([k,v])=>'<p><b>'+k+':</b> '+escapeHTML(v)+'</p>').join("")+'</div>':"")+'<div class="product-detail-actions"><button class="btn blue" data-modal-add="'+escapeHTML(p.id)+'" '+(p.stock<=0?'disabled':'')+'>কার্টে যোগ করুন</button><button class="btn" data-modal-buy="'+escapeHTML(p.id)+'" '+(p.stock<=0?'disabled':'')+'>এখনই কিনুন</button></div></div></div><section class="product-review-panel"><h3>⭐ কাস্টমার রিভিউ</h3><p class="review-summary" id="reviewSummary">রিভিউ লোড হচ্ছে…</p><div id="productReviewList"></div><form class="review-form" id="productReviewForm"><h4>আপনার মতামত লিখুন</h4><label for="reviewRating">রেটিং দিন</label><select id="reviewRating" required><option value="5">★★★★★ — ৫ স্টার</option><option value="4">★★★★ — ৪ স্টার</option><option value="3">★★★ — ৩ স্টার</option><option value="2">★★ — ২ স্টার</option><option value="1">★ — ১ স্টার</option></select><label for="reviewComment">আপনার রিভিউ</label><textarea id="reviewComment" maxlength="1000" minlength="5" required placeholder="পণ্যটি ব্যবহার করে আপনার অভিজ্ঞতা লিখুন…"></textarea><button class="btn blue" type="submit">রিভিউ জমা দিন</button><p class="review-status" id="reviewStatus">রিভিউ জমা দেওয়ার জন্য OTP লগইন ও অ্যাকাউন্টে নাম সেভ থাকতে হবে। অনুমোদনের পর রিভিউ প্রকাশ হবে।</p></form></section></div>';
+ box.innerHTML='<div class="product-details-layout"><div>'+image+thumbs+'</div><div><span class="tag">'+escapeHTML(p.category)+'</span><h2>'+escapeHTML(p.name)+'</h2>'+(p.shopVerified?'<p style="color:#167345;font-weight:750">✓ দোকান থেকে পণ্যের তথ্য যাচাই করা হয়েছে</p>':'')+'<p class="product-detail-price">₹'+Number(p.price).toLocaleString("en-IN")+(p.mrp>p.price?'<span class="product-detail-mrp">₹'+Number(p.mrp).toLocaleString("en-IN")+'</span>':"")+'</p><p class="note">'+(p.stock>0?'স্টকে আছে: '+p.stock+'টি':'এই মুহূর্তে স্টক নেই')+'</p><p>'+escapeHTML(displayDescription(p))+'</p>'+(highlights?'<div class="product-detail-section"><h3>প্রধান বৈশিষ্ট্য</h3><ul>'+highlights+'</ul></div>':"")+specHtml+(details.length?'<div class="product-detail-section"><h3>আরও তথ্য</h3>'+details.map(([k,v])=>'<p><b>'+k+':</b> '+escapeHTML(v)+'</p>').join("")+'</div>':"")+'<div class="product-detail-actions"><button class="btn blue" data-modal-add="'+escapeHTML(p.id)+'" '+(p.stock<=0?'disabled':'')+'>কার্টে যোগ করুন</button><button class="btn" data-modal-buy="'+escapeHTML(p.id)+'" '+(p.stock<=0?'disabled':'')+'>এখনই কিনুন</button></div></div></div><section class="product-review-panel"><h3>⭐ কাস্টমার রিভিউ</h3><p class="review-summary" id="reviewSummary">রিভিউ লোড হচ্ছে…</p><div id="productReviewList"></div><form class="review-form" id="productReviewForm"><h4>আপনার মতামত লিখুন</h4><label for="reviewRating">রেটিং দিন</label><select id="reviewRating" required><option value="5">★★★★★ — ৫ স্টার</option><option value="4">★★★★ — ৪ স্টার</option><option value="3">★★★ — ৩ স্টার</option><option value="2">★★ — ২ স্টার</option><option value="1">★ — ১ স্টার</option></select><label for="reviewComment">আপনার রিভিউ</label><textarea id="reviewComment" maxlength="1000" minlength="5" required placeholder="পণ্যটি ব্যবহার করে আপনার অভিজ্ঞতা লিখুন…"></textarea><button class="btn blue" type="submit">রিভিউ জমা দিন</button><p class="review-status" id="reviewStatus">রিভিউ জমা দেওয়ার জন্য OTP লগইন ও অ্যাকাউন্টে নাম সেভ থাকতে হবে। অনুমোদনের পর রিভিউ প্রকাশ হবে।</p></form></section></div>';
  document.getElementById("productDetails").hidden=false;document.body.style.overflow="hidden";loadProductReviews(id);
 }
 let activeReviewProductId="";
@@ -621,4 +681,4 @@ document.getElementById("appOrdersNav")?.addEventListener("click",()=>window.ope
   });
 })();
 </script>
-</body></html>
+<button id="siteShareButton" type="button">🔗 শেয়ার করুন</button><script>(async()=>{const d={siteName:"Shivam Network",heroEnabled:false,categoryHubEnabled:false,trustCardsEnabled:false,sidebarEnabled:false,showOutOfStock:false,productsPerRow:4,sortOrder:"newest",heroTitle:"",heroText:"",primaryColor:"#2858d8",accentColor:"#ffbd55",shareEnabled:true};let s={...d};try{const settingsApiBase=location.hostname==="shivam-network-admin-test.onrender.com"?location.origin:"https://shivam-network-backend.onrender.com";const r=await fetch(settingsApiBase+"/api/site-settings",{cache:"no-store"});if(r.ok)s={...d,...await r.json()}}catch(e){}window.__siteSettings=s;const b=document.body;b.classList.add("site-products-first");b.classList.toggle("site-hide-hero",!s.heroEnabled);b.classList.toggle("site-hide-category-hub",!s.categoryHubEnabled);b.classList.toggle("site-hide-trust",!s.trustCardsEnabled);b.classList.toggle("site-show-sidebar",!!s.sidebarEnabled);document.documentElement.style.setProperty("--blue",s.primaryColor);document.documentElement.style.setProperty("--gold",s.accentColor);document.documentElement.style.setProperty("--product-columns",String([2,3,4,5,6].includes(Number(s.productsPerRow))?Number(s.productsPerRow):4));const h=document.querySelector(".hero h1"),p=document.querySelector(".hero p");if(h&&s.heroTitle)h.textContent=s.heroTitle;if(p&&s.heroText)p.textContent=s.heroText;if(typeof render==="function")render();const share=document.getElementById("siteShareButton");share.hidden=s.shareEnabled===false;share.addEventListener("click",async()=>{const data={title:s.siteName||"Shivam Network",text:"Shivam Network — আমাদের অনলাইন শপ দেখুন",url:location.origin+"/"};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(data.url);alert("ওয়েবসাইটের লিংক কপি হয়েছে। WhatsApp বা Gmail-এ পেস্ট করে শেয়ার করুন।")}else window.prompt("ওয়েবসাইটের লিংক কপি করুন",data.url)}catch(e){if(e.name!=="AbortError")alert("শেয়ার করা যায়নি। "+data.url)}})})();</script></body></html>

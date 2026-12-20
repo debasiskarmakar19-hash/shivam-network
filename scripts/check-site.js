@@ -9,6 +9,15 @@ const adminHtml = read("public/admin.html");
 const adminJs = read("public/admin.js");
 const serverJs = read("server.js");
 assert.equal(site, backendSite, "Root and backend storefront copies must stay identical.");
+assert.ok(site.includes("function displayCategory(value)"), "Storefront must normalize category labels.");
+assert.ok(site.includes("function displayDescription(product)"), "Storefront must guard against known mismatched product copy.");
+assert.ok(site.includes("20W ফাস্ট USB চার্জার। কেনার আগে"), "Charger fallback copy must avoid unrelated earbud playtime claims.");
+assert.ok(site.includes("escapeHTML(displayDescription(p))"), "Normalized product descriptions must be used in storefront cards and details.");
+
+assert.ok(site.includes("টর্চ ও ইমার্জেন্সি লাইট"), "Torch and emergency-light products must have a dedicated category.");
+assert.ok(site.includes('escapeHTML(displayCategory(p.category||categoryLabels[p.cat]))'), "Product cards must show normalized category labels.");
+assert.ok(site.includes("রিটার্ন যাচাই ও দোকানের অনুমোদনের পর"), "Return policy Bengali copy must use the corrected approval wording.");
+
 assert.equal(read("i18n.js"), read("public/i18n.js"), "Root and backend language files must stay identical.");
 assert.equal(read("android-app.css"), read("public/android-app.css"), "Root and backend Android styles must stay identical.");
 assert.equal(read("customer-auth.js"), read("public/customer-auth.js"), "Root and backend customer auth scripts must stay identical.");
@@ -54,4 +63,9 @@ assert.ok(serverJs.includes('app.put("/api/customer/payment-details"') && server
 assert.ok(site.includes("createUserWithEmailAndPassword") && site.includes("signInWithEmailAndPassword"), "Android customer login must support email/password registration and sign-in.");
 assert.ok(serverJs.includes("phone=txt(q.body.phone,10)"), "Customer profile must save a contact phone number for orders.");
 assert.ok(serverJs.includes('if(status==="CANCELLED"&&["SHIPPED","DELIVERED"].includes(order.status))'), "Shipped or delivered orders must not be cancelled as stock could be restored incorrectly.");
+assert.ok(adminHtml.includes('id="siteSettingsForm"'), "Admin website settings form is missing.");
+assert.ok(adminJs.includes('api("/api/admin/site-settings")'), "Admin settings must load from the protected backend API.");
+assert.ok(serverJs.includes('app.put("/api/admin/site-settings"') && serverJs.includes('app.get("/api/site-settings"'), "Public and protected website settings APIs are missing.");
+assert.ok(site.includes('id="siteShareButton"') && site.includes("navigator.share"), "Customer website share action is missing.");
+assert.ok(site.includes("site-products-first") && site.includes("--product-columns"), "Product-first responsive storefront layout is missing.");
 console.log("Shivam Network checks passed: storefront sync, DOM references, JavaScript syntax, policy, local delivery, service options and order validation.");
