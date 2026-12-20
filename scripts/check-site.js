@@ -54,4 +54,9 @@ assert.ok(serverJs.includes('app.put("/api/customer/payment-details"') && server
 assert.ok(site.includes("createUserWithEmailAndPassword") && site.includes("signInWithEmailAndPassword"), "Android customer login must support email/password registration and sign-in.");
 assert.ok(serverJs.includes("phone=txt(q.body.phone,10)"), "Customer profile must save a contact phone number for orders.");
 assert.ok(serverJs.includes('if(status==="CANCELLED"&&["SHIPPED","DELIVERED"].includes(order.status))'), "Shipped or delivered orders must not be cancelled as stock could be restored incorrectly.");
+assert.ok(adminHtml.includes('id="siteSettingsForm"'), "Admin website settings form is missing.");
+assert.ok(adminJs.includes('api("/api/admin/site-settings")'), "Admin settings must load from the protected backend API.");
+assert.ok(serverJs.includes('app.put("/api/admin/site-settings"') && serverJs.includes('app.get("/api/site-settings"'), "Public and protected website settings APIs are missing.");
+assert.ok(site.includes('id="siteShareButton"') && site.includes("navigator.share"), "Customer website share action is missing.");
+assert.ok(site.includes("site-products-first") && site.includes("--product-columns"), "Product-first responsive storefront layout is missing.");
 console.log("Shivam Network checks passed: storefront sync, DOM references, JavaScript syntax, policy, local delivery, service options and order validation.");
