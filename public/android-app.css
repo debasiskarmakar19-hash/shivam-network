@@ -526,3 +526,16 @@ html.app-mode body.app-page-products .category-products-grid{grid-template-colum
  html.app-mode .category-products-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
  html.app-mode #productGrid:not(.category-groups){grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
+
+
+/* App home: show the complete product catalogue immediately below the existing shop header/hero.
+   This is app-mode only; public website ordering and branding remain unchanged. */
+html.app-mode .site-content{display:flex!important;flex-direction:column!important;gap:12px!important}
+html.app-mode #products{order:-2!important;width:100%!important;margin:0 0 12px!important}
+html.app-mode .trust{order:-1!important;margin:0 0 10px!important}
+html.app-mode .desktop-category-hub{order:1!important;margin:10px 0 14px!important}
+html.app-mode .site-content>.section-head.accessories-head{order:2!important}
+html.app-mode .site-content>.feature-catalog{order:3!important}
+html.app-mode #products>.section-head{margin:0 0 9px!important;padding:0 2px!important}
+html.app-mode #products>.section-head h2{font-size:18px!important}
+html.app-mode #products>.section-head .sub{font-size:11px!important;line-height:1.4!important}
