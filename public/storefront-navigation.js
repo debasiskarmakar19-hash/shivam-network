@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded",()=>{
    }
  };
  document.getElementById("appHomeNav")?.addEventListener("click",()=>{setActive("appHomeNav");if(panel)panel.hidden=true;scrollTo("home");});
- document.getElementById("appCategoryNav")?.addEventListener("click",()=>{setActive("appCategoryNav");if(panel)panel.hidden=true;scrollTo("desktopCategoryGrid");});
+ document.getElementById("appCategoryNav")?.addEventListener("click",event=>{event.preventDefault();setActive("appCategoryNav");if(panel)panel.hidden=true;scrollTo("desktopCategoryGrid");});
  document.getElementById("appOrdersNav")?.addEventListener("click",()=>showAccount("orders"));
  document.querySelector('.app-cart-nav')?.addEventListener("click",()=>{setActive("appCartNav");if(panel)panel.hidden=true;});
  document.querySelector('.flip-actions a[href="#accountPanel"]')?.addEventListener("click",event=>{event.preventDefault();showAccount();});
