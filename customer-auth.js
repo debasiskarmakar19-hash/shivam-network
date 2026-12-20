@@ -80,7 +80,7 @@ function bind(){
   try{
    if(!flowConfirmation)throw Error("আগে OTP পাঠান।");
    const code=$("appPhoneOtpCode").value.trim();
-   if(!/^\\d{6}$/.test(code))throw Error("৬ সংখ্যার OTP লিখুন।");
+   if(!/^\d{6}$/.test(code))throw Error("৬ সংখ্যার OTP লিখুন।");
    const result=await flowConfirmation.confirm(code);
    await result.user.reload();
    flowConfirmation=null;clearVerifier();
