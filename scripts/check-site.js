@@ -9,6 +9,11 @@ const adminHtml = read("public/admin.html");
 const adminJs = read("public/admin.js");
 const serverJs = read("server.js");
 assert.equal(site, backendSite, "Root and backend storefront copies must stay identical.");
+assert.ok(site.includes("function displayCategory(value)"), "Storefront must normalize category labels.");
+assert.ok(site.includes("টর্চ ও ইমার্জেন্সি লাইট"), "Torch and emergency-light products must have a dedicated category.");
+assert.ok(site.includes('escapeHTML(displayCategory(p.category||categoryLabels[p.cat]))'), "Product cards must show normalized category labels.");
+assert.ok(site.includes("রিটার্ন যাচাই ও দোকানের অনুমোদনের পর"), "Return policy Bengali copy must use the corrected approval wording.");
+
 assert.equal(read("i18n.js"), read("public/i18n.js"), "Root and backend language files must stay identical.");
 assert.equal(read("android-app.css"), read("public/android-app.css"), "Root and backend Android styles must stay identical.");
 assert.equal(read("customer-auth.js"), read("public/customer-auth.js"), "Root and backend customer auth scripts must stay identical.");
