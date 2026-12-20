@@ -1,0 +1,20 @@
+/* Shivam Network admin dashboard — consistent marketplace operations UI */
+:root{--adm-blue:#2874f0;--adm-ink:#172337;--adm-bg:#f1f3f6;--adm-line:#e4e8ef}
+body{background:var(--adm-bg);color:var(--adm-ink)}
+.top{background:var(--adm-blue);box-shadow:0 2px 8px #14294d22}
+.admin-layout{gap:16px}
+.sidebar{background:#172b4d;border-radius:10px;box-shadow:0 3px 12px #14294d14}
+.navbtn{border-radius:6px;margin:3px 7px;padding:11px 12px;width:calc(100% - 14px)}
+.navbtn.active,.navbtn:hover{background:#2874f0;color:#fff}
+.wrap{max-width:1500px}
+.panel{border-radius:9px;border-color:var(--adm-line);box-shadow:0 2px 8px #1d35570a}
+.btn{border-radius:5px;background:#2874f0}
+.btn.alt{background:#eaf1ff;color:#1c58b6}
+.field{border-radius:6px}
+.stats>div,.stat-card{border-radius:8px}
+.table-wrap{border:1px solid var(--adm-line);border-radius:8px}
+table{border-collapse:separate;border-spacing:0}
+th{background:#f3f6fb;color:#30415b}
+td,th{padding:11px 10px}
+.view h2{color:#1c2d48}
+@media(max-width:800px){.sidebar{border-radius:8px}.sidebar nav{padding:4px}.navbtn{width:auto;margin:2px}.panel{padding:13px}.table-wrap{overflow:auto}}
