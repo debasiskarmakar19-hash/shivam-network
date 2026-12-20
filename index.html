@@ -665,6 +665,29 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
  <button class="app-nav-item" id="appAccountNav" type="button"><span aria-hidden="true">👤</span><small>অ্যাকাউন্ট</small></button>
 </nav>
 <script>
+/* Website navigation mirrors the Android bottom bar without changing admin pages. */
+document.addEventListener("DOMContentLoaded",()=>{
+ if(document.documentElement.classList.contains("app-mode"))return;
+ const panel=document.getElementById("accountPanel");
+ const showAccount=(tab)=>{
+   if(!panel)return;
+   panel.hidden=false;
+   panel.scrollIntoView({behavior:"smooth",block:"start"});
+   if(tab)setTimeout(()=>document.querySelector('[data-account-tab="'+tab+'"]')?.click(),120);
+ };
+ document.getElementById("appAccountNav")?.addEventListener("click",()=>showAccount());
+ document.getElementById("appOrdersNav")?.addEventListener("click",()=>showAccount("orders"));
+ document.getElementById("accountBackButton")?.addEventListener("click",()=>{if(panel)panel.hidden=true;});
+ document.getElementById("appCategoryNav")?.addEventListener("click",event=>{
+   event.preventDefault();
+   document.getElementById("desktopCategoryGrid")?.scrollIntoView({behavior:"smooth",block:"start"});
+ });
+ document.querySelector('.flip-actions a[href="#accountPanel"]')?.addEventListener("click",event=>{
+   event.preventDefault();showAccount();
+ });
+});
+</script>
+<script>
 document.querySelectorAll(".app-nav-item[href]").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".app-nav-item").forEach(x=>x.classList.remove("active"));a.classList.add("active")}));
 document.getElementById("appAccountNav")?.addEventListener("click",()=>window.openAppAccountPage?.());
 document.getElementById("appOrdersNav")?.addEventListener("click",()=>window.openAppOrdersPage?.());
