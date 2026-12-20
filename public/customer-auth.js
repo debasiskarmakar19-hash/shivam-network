@@ -24,6 +24,14 @@ function buildUI(){
  const login=$("accountLogin"),profile=$("customerProfileTab");
  if(!login||!profile)return;
  const password=$("loginPassword");
+ if(document.documentElement.classList.contains("app-mode")){
+  login.classList.add("app-phone-login");
+  if(!$("phoneLoginPanel")){
+   const panel=document.createElement("section");panel.id="phoneLoginPanel";panel.className="app-phone-login-panel";
+   panel.innerHTML='<div class="app-login-brand">শিবম নেটওয়ার্ক</div><h3>মোবাইল নম্বর দিয়ে লগইন</h3><p>আপনার ১০ সংখ্যার মোবাইল নম্বর দিন। SMS-এ আসা OTP যাচাই করলেই অ্যাপে ঢুকতে পারবেন।</p><label for="appPhoneNumber">মোবাইল নম্বর</label><input class="field" id="appPhoneNumber" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="১০ সংখ্যার মোবাইল নম্বর"><button class="btn blue" id="appSendLoginOtp" type="button">OTP পাঠান</button><div id="appPhoneOtpStep" hidden><label for="appPhoneOtpCode">SMS OTP</label><input class="field" id="appPhoneOtpCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="৬ সংখ্যার OTP"><button class="btn blue" id="appConfirmLoginOtp" type="button">OTP যাচাই করে লগইন</button><button class="btn ghost" id="appResendLoginOtp" type="button">আবার OTP পাঠান</button></div><p class="note">আপনার নম্বর Firebase Phone Authentication-এর মাধ্যমে যাচাই হবে।</p>';
+   login.insertBefore(panel,login.firstChild);
+  }
+ }
  if(password&&!$("registerPhoneNumber")){
   const label=document.createElement("label");label.htmlFor="registerPhoneNumber";label.textContent="নতুন অ্যাকাউন্টের মোবাইল নম্বর";
   const input=document.createElement("input");input.className="field";input.id="registerPhoneNumber";input.type="tel";input.inputMode="numeric";input.maxLength=10;input.placeholder="১০ সংখ্যার নম্বর — OTP যাচাই হবে";
@@ -52,6 +60,33 @@ async function sendLinkOtp(){
  $("phoneOtpStatus").textContent="OTP পাঠানো হয়েছে। SMS-এর ৬ সংখ্যার কোড লিখুন।";
 }
 function bind(){
+ async function sendAppLoginOtp(){
+  const phone=phoneE164($("appPhoneNumber")?.value);
+  if(!phone){status("সঠিক ১০ সংখ্যার ভারতীয় মোবাইল নম্বর লিখুন।");return}
+  try{
+   status("reCAPTCHA যাচাই করুন। তারপর SMS OTP পাঠানো হবে…");
+   flowConfirmation=await customerAuth.signInWithPhoneNumber(phone,await getVerifier());
+   $("appPhoneOtpStep").hidden=false;
+   status("OTP পাঠানো হয়েছে। SMS-এর ৬ সংখ্যার কোড লিখুন।");
+  }catch(err){
+   clearVerifier();
+   const message=err.code==="auth/billing-not-enabled"?"Firebase-এ Phone Authentication SMS-এর billing চালু নেই। Firebase billing/Blaze সক্রিয় না করলে OTP পাঠানো যাবে না।":err.code==="auth/too-many-requests"?"অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।":(err.message||"OTP পাঠানো যায়নি।");
+   status(message);
+  }
+ }
+ $("appSendLoginOtp")?.addEventListener("click",sendAppLoginOtp);
+ $("appResendLoginOtp")?.addEventListener("click",async()=>{clearVerifier();await sendAppLoginOtp()});
+ $("appConfirmLoginOtp")?.addEventListener("click",async()=>{
+  try{
+   if(!flowConfirmation)throw Error("আগে OTP পাঠান।");
+   const code=$("appPhoneOtpCode").value.trim();
+   if(!/^\\d{6}$/.test(code))throw Error("৬ সংখ্যার OTP লিখুন।");
+   const result=await flowConfirmation.confirm(code);
+   await result.user.reload();
+   flowConfirmation=null;clearVerifier();
+   status("মোবাইল নম্বর যাচাই হয়েছে। লগইন সম্পন্ন হচ্ছে…");
+  }catch(err){status(err.message||"OTP যাচাই করা যায়নি।")}
+ });
  $("emailRegister")?.addEventListener("click",async e=>{
   e.preventDefault();e.stopImmediatePropagation();
   const email=$("loginEmail").value.trim(),password=$("loginPassword").value,phone=$("registerPhoneNumber").value.trim();
