@@ -657,3 +657,124 @@ html.app-mode .customer-account-sidebar .customer-account-sidebar-foot{
  color:#7b879a;font-size:10px;text-align:center;
 }
 html.app-mode body.account-screen-open .app-bottom-nav{z-index:180!important}
+
+
+/* 2026 customer app redesign: app-only marketplace layout. Public website styles are untouched. */
+html.app-mode body{background:#f4f6fb!important;color:#202b3c!important}
+html.app-mode .flip-header{
+ background:linear-gradient(125deg,#082f91 0%,#104bc1 58%,#1769df 100%)!important;
+ padding:calc(9px + env(safe-area-inset-top)) 12px 11px!important;
+ border:0!important;box-shadow:0 4px 16px #082e8030!important;
+}
+html.app-mode .flip-header .brand,html.app-mode .flip-header .brand span{color:#fff!important}
+html.app-mode .flip-header .brand small{color:#dce9ff!important}
+html.app-mode .flip-header .menu-toggle{background:#ffffff20!important;border:1px solid #ffffff40!important;color:#fff!important;border-radius:11px!important}
+html.app-mode .flip-header .flip-actions a,html.app-mode .flip-header .flip-actions button{color:#fff!important}
+html.app-mode .flip-search{height:45px!important;border:0!important;border-radius:12px!important;background:#fff!important;box-shadow:0 3px 12px #001d5a24!important}
+html.app-mode .flip-search .search{font-size:14px!important;color:#26364d!important}
+html.app-mode .top-category-rail{
+ position:relative!important;top:auto!important;z-index:55!important;
+ display:block!important;width:100%!important;overflow:hidden!important;
+ background:#fff!important;border:0!important;border-bottom:1px solid #e5eaf2!important;
+ box-shadow:0 2px 8px #1b31520c!important;
+}
+html.app-mode .top-category-inner{
+ display:flex!important;align-items:stretch!important;gap:5px!important;
+ width:100%!important;overflow-x:auto!important;overscroll-behavior-x:contain!important;
+ padding:8px 9px!important;scrollbar-width:none!important;
+}
+html.app-mode .top-category-inner::-webkit-scrollbar{display:none!important}
+html.app-mode .top-category-item{
+ display:flex!important;flex:0 0 68px!important;min-width:68px!important;min-height:67px!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+ padding:7px 4px!important;border:1px solid #edf0f5!important;border-radius:11px!important;
+ background:#fff!important;color:#43516a!important;text-decoration:none!important;
+}
+html.app-mode .top-category-item>span{display:grid!important;place-items:center!important;width:32px!important;height:32px!important;border-radius:9px!important;background:#f0f4ff!important;font-size:20px!important}
+html.app-mode .top-category-item b{font-size:10px!important;line-height:1.2!important;text-align:center!important;white-space:normal!important}
+html.app-mode .top-category-item.active{border-color:#b9d0ff!important;background:#eef4ff!important;color:#1556bd!important;box-shadow:inset 0 -2px #2874f0!important}
+html.app-mode .top-category-item.active>span{background:#dce9ff!important}
+html.app-mode .shop-nav.flip-category-strip{display:none!important}
+html.app-mode .hero{
+ display:block!important;margin:10px 10px 0!important;padding:17px 15px!important;
+ border-radius:14px!important;background:linear-gradient(120deg,#102b63,#1454bd 65%,#2874f0)!important;
+ color:#fff!important;box-shadow:0 5px 16px #123d8b20!important;
+}
+html.app-mode .hero .eyebrow{color:#ffdf79!important;font-size:10px!important}
+html.app-mode .hero h1{color:#fff!important;font-size:19px!important;line-height:1.35!important;max-width:88%!important}
+html.app-mode .hero p{color:#e8efff!important;font-size:11px!important;line-height:1.55!important}
+html.app-mode .hero-actions .btn{min-height:35px!important;padding:7px 10px!important;font-size:11px!important;border-radius:8px!important}
+html.app-mode .local-delivery-offer{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ gap:5px!important;margin:9px 10px!important;padding:11px 12px!important;
+ border:0!important;border-radius:11px!important;
+ background:linear-gradient(105deg,#c91e3d,#ec4057)!important;color:#fff!important;
+ box-shadow:0 4px 12px #a51e3920!important;
+}
+html.app-mode .local-delivery-offer strong{font-size:12px!important;color:#fff!important}
+html.app-mode .local-delivery-offer span{font-size:10px!important;line-height:1.45!important;color:#fff!important}
+html.app-mode .local-delivery-offer a{width:auto!important;min-height:30px!important;padding:6px 10px!important;border-radius:7px!important;background:#fff!important;color:#bd2039!important;font-size:10px!important}
+html.app-mode .wrap{padding:8px 9px 18px!important}
+html.app-mode .trust{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin:8px 0 12px!important}
+html.app-mode .trust div{padding:9px 5px!important;border-radius:9px!important;background:#fff!important;border:1px solid #e9edf4!important;border-bottom:2px solid #2874f0!important;font-size:10px!important;line-height:1.3!important}
+html.app-mode .trust span{font-size:9px!important}
+html.app-mode .desktop-category-hub{display:block!important;margin:8px 0 12px!important;padding:10px!important;border:1px solid #e7ebf2!important;border-radius:12px!important;background:#fff!important}
+html.app-mode .category-hub-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;margin-bottom:8px!important}
+html.app-mode .category-hub-heading h2{font-size:14px!important;margin:0!important}
+html.app-mode .category-hub-heading p{font-size:10px!important;margin:3px 0 0!important}
+html.app-mode .category-hub-heading>a{font-size:10px!important;white-space:nowrap!important}
+html.app-mode .desktop-category-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+html.app-mode .desktop-category-grid a{min-width:0!important;min-height:74px!important;padding:6px 3px!important;border:1px solid #edf0f5!important;border-radius:9px!important;background:#fff!important}
+html.app-mode .desktop-category-grid a>span{display:grid!important;place-items:center!important;width:31px!important;height:31px!important;margin:0 0 4px!important;border-radius:9px!important;background:#eef4ff!important;font-size:18px!important}
+html.app-mode .desktop-category-grid b{font-size:9px!important;line-height:1.25!important}
+html.app-mode .desktop-category-grid small{font-size:8px!important;line-height:1.2!important}
+html.app-mode #products{padding:9px!important;border:1px solid #e7ebf2!important;border-radius:12px!important;background:#fff!important}
+html.app-mode #products .section-head{margin:4px 2px 9px!important}
+html.app-mode #products .section-head h2{font-size:16px!important}
+html.app-mode #products .section-head .sub{font-size:10px!important}
+html.app-mode .desktop-offer-ticker{display:block!important;margin:0 0 9px!important;padding:7px 9px!important;border-radius:8px!important;background:#fff5dd!important;color:#714b0b!important;font-size:10px!important;overflow:hidden!important}
+html.app-mode .desktop-offer-track{gap:10px!important}
+html.app-mode #productGrid.category-groups{display:block!important}
+html.app-mode .category-products-group{margin:0 0 10px!important;padding:8px!important;border-radius:10px!important}
+html.app-mode .category-products-heading h3{font-size:12px!important}
+html.app-mode .category-products-heading button{min-height:28px!important;font-size:9px!important}
+html.app-mode .category-products-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+html.app-mode .category-products-grid .card,
+html.app-mode #productGrid:not(.category-groups)>.card{
+ padding:6px!important;border-radius:9px!important;background:#fff!important;
+}
+html.app-mode .category-products-grid .card img,
+html.app-mode .category-products-grid .card .product-icon,
+html.app-mode #productGrid:not(.category-groups)>.card img,
+html.app-mode #productGrid:not(.category-groups)>.card .product-icon{
+ height:clamp(92px,26vw,112px)!important;min-height:92px!important;max-height:112px!important;
+ padding:4px!important;border-radius:7px!important;background:#f7f9fd!important;
+}
+html.app-mode .category-products-grid .card h3,
+html.app-mode #productGrid:not(.category-groups)>.card h3{font-size:10px!important;line-height:1.3!important;min-height:27px!important}
+html.app-mode .category-products-grid .card .price,
+html.app-mode #productGrid:not(.category-groups)>.card .price{font-size:13px!important;font-weight:850!important;color:#172337!important}
+html.app-mode .category-products-grid .card .btn,
+html.app-mode #productGrid:not(.category-groups)>.card .btn{min-height:31px!important;font-size:9px!important}
+html.app-mode .app-bottom-nav{
+ left:8px!important;right:8px!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;
+ width:auto!important;min-height:62px!important;border:1px solid #e5e9f0!important;
+ border-radius:20px!important;padding:4px!important;box-shadow:0 5px 20px #17233720!important;
+}
+html.app-mode .app-nav-item{border-radius:15px!important;min-height:51px!important}
+html.app-mode .app-nav-item.active{background:#eaf1ff!important;color:#1459bd!important}
+html.app-mode .app-nav-item>span{font-size:19px!important}
+html.app-mode .app-nav-item small{font-size:9px!important}
+html.app-mode body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+html.app-mode body.app-page-category #appCategoryPage{background:#f4f6fb!important}
+html.app-mode body.app-page-category .app-category-row{background:#fff!important;border:1px solid #e7ebf2!important;border-radius:12px!important}
+html.app-mode body.app-page-category .app-category-icon{background:#edf4ff!important}
+html.app-mode body.app-page-products .site-content{padding:10px 9px 100px!important}
+html.app-mode body.app-page-products #products{border:0!important;background:transparent!important;padding:0!important}
+html.app-mode body.app-page-products #products .section-head{padding:10px!important;border-radius:10px!important;background:#fff!important}
+@media(min-width:700px){
+ html.app-mode .hero,html.app-mode .local-delivery-offer{max-width:980px;margin-left:auto!important;margin-right:auto!important}
+ html.app-mode .desktop-category-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ html.app-mode .category-products-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ html.app-mode #productGrid:not(.category-groups){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
