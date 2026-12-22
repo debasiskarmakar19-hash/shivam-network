@@ -145,3 +145,24 @@ html:not(.app-mode) .grid .card{padding:7px}
 html:not(.app-mode) .grid .card img,html:not(.app-mode) .grid .card .product-icon{height:108px!important;min-height:108px}
 html:not(.app-mode) .app-bottom-nav{width:calc(100% - 18px);min-height:62px}
 }
+
+
+/* Desktop-only moving offer strip above the product cards.
+   Existing branding, hero, local delivery banner and catalogue stay unchanged. */
+@media(min-width:761px){
+ html:not(.app-mode) .desktop-offer-ticker{
+  display:block;overflow:hidden;white-space:nowrap;margin:0 0 12px;
+  padding:11px 0;border:1px solid #dce7fb;border-radius:10px;
+  background:linear-gradient(90deg,#f0f6ff,#fff7e8,#f0f6ff);
+  color:#183d86;font-size:13px;font-weight:800;
+ }
+ html:not(.app-mode) .desktop-offer-track{
+  display:inline-flex;align-items:center;gap:24px;min-width:max-content;
+  animation:snOfferMarquee 34s linear infinite;
+ }
+ html:not(.app-mode) .desktop-offer-track i{font-style:normal;color:#e58a19}
+ html:not(.app-mode) .desktop-offer-ticker:hover .desktop-offer-track{animation-play-state:paused}
+}
+html.app-mode .desktop-offer-ticker{display:none!important}
+@keyframes snOfferMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.desktop-offer-track{animation:none!important}}
