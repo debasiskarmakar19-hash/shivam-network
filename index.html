@@ -184,6 +184,7 @@ body.site-hide-category-hub .desktop-category-hub{display:block!important}
   </div>
  </div>
 </header>
+<nav class="top-category-rail" aria-label="সব পণ্যের ক্যাটাগরি"><div class="top-category-inner" id="topCategoryInner"><a href="#products" data-select-category="all" class="top-category-item active"><span>🏠</span><b>সব পণ্য</b></a></div></nav>
 
 <section class="hero" id="home"><div class="hero-inner">
  <div class="eyebrow">আপনার আপনজনের দোকান</div>
@@ -306,13 +307,16 @@ function categoryMatches(productCategory,selected){const p=displayCategory(produ
 function renderCategories(){
  const counts={};
  products.forEach(p=>{const label=displayCategory(p.category);counts[label]=(counts[label]||0)+1});
- const names=Object.keys(counts).sort((a,b)=>a.localeCompare(b,"bn"));
+ const preferred=["মোবাইল ফোন","চার্জার","ডেটা কেবল","হেডফোন ও ইয়ারফোন","TWS ইয়ারবাডস","ব্লুটুথ স্পিকার","মোবাইল কভার","টেম্পার্ড গ্লাস","পাওয়ার ব্যাংক","OTG ও অ্যাডাপ্টার","মেমোরি কার্ড","মোবাইল স্ট্যান্ড","কার চার্জার"];
+ const names=[...new Set([...preferred,...Object.keys(counts)])];
  document.getElementById("allCount").textContent=products.length;
  const allButton='<button class="'+(category==="all"?"active":"")+'" data-cat="all">🏠 '+tr("সব পণ্য")+' <span class="cat-count">'+products.length+'</span></button>';
  const categoryButtons=names.map(n=>'<button class="'+(category===n?"active":"")+'" data-cat="'+escapeHTML(n)+'">'+iconFor(n)+' '+escapeHTML(n)+' <span class="cat-count">'+(counts[n]||0)+'</span></button>').join("");
  document.getElementById("filters").innerHTML=allButton+categoryButtons;
  const hub=document.getElementById("desktopCategoryGrid");
- if(hub)hub.innerHTML=names.map(n=>'<a href="#products" data-select-category="'+escapeHTML(n)+'"><span>'+iconFor(n)+'</span><b>'+escapeHTML(n)+'</b><small>'+counts[n]+'টি পণ্য দেখুন</small></a>').join("");
+ if(hub)hub.innerHTML=names.map(n=>'<a href="#products" data-select-category="'+escapeHTML(n)+'"><span>'+iconFor(n)+'</span><b>'+escapeHTML(n)+'</b><small>'+(counts[n]||0)+'টি পণ্য দেখুন</small></a>').join("");
+ const top=document.getElementById("topCategoryInner");
+ if(top)top.innerHTML='<a href="#products" data-select-category="all" class="top-category-item '+(category==="all"?"active":"")+'"><span>🏠</span><b>সব পণ্য</b></a>'+names.map(n=>'<a href="#products" data-select-category="'+escapeHTML(n)+'" class="top-category-item '+(category===n?"active":"")+'"><span>'+iconFor(n)+'</span><b>'+escapeHTML(n)+'</b><small>'+(counts[n]||0)+'</small></a>').join("");
 }
 function renderPagination(total){const nav=document.getElementById("productPagination");if(nav)nav.textContent=total?"মোট "+total+"টি পণ্য দেখানো হচ্ছে":"";}
 function renderProductCard(p){
