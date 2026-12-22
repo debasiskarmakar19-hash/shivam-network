@@ -1,6 +1,8 @@
 /* Shivam Network customer phone OTP linking + SMS password reset */
 (function(){
 "use strict";
+// Android app uses the native Email/Password flow in index.html; keep phone OTP linking only on the website.
+if(document.documentElement.classList.contains("app-mode")) return;
 const $=id=>document.getElementById(id);
 const status=msg=>{if($("otpStatus"))$("otpStatus").textContent=msg};
 const phoneE164=value=>{const d=String(value||"").replace(/\D/g,"");return d.length===10?"+91"+d:""};
