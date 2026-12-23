@@ -820,3 +820,10 @@ html.app-mode .desktop-offer-track>span:nth-of-type(6){display:none!important}
  html.app-mode .desktop-offer-track>span{font-size:13px}
  html.app-mode .desktop-offer-track>span:first-of-type{font-size:19px}
 }
+
+
+/* v1.1.1: concise, bold offer headings only inside the Android app. */
+html.app-mode .offer-ribbon.local-delivery-offer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:116px;padding:18px 14px;text-align:center;background:linear-gradient(120deg,#fff0c2,#fff8e7);border:2px solid #f2bd49;border-radius:14px;box-shadow:0 5px 16px #8a5a0018}
+html.app-mode .offer-ribbon.local-delivery-offer strong,html.app-mode .offer-ribbon.local-delivery-offer span,html.app-mode .offer-ribbon.local-delivery-offer a{display:none!important}
+html.app-mode .offer-ribbon.local-delivery-offer:before{content:"অফার";display:block;color:#b45309;font-size:clamp(25px,7vw,34px);font-weight:950;line-height:1.15;letter-spacing:.2px}
+html.app-mode .offer-ribbon.local-delivery-offer:after{content:"লোকাল ফ্রি ডেলিভারি";display:block;color:#1768d5;font-size:clamp(23px,6.2vw,31px);font-weight:950;line-height:1.25}
