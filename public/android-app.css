@@ -827,3 +827,36 @@ html.app-mode .offer-ribbon.local-delivery-offer{display:flex;flex-direction:col
 html.app-mode .offer-ribbon.local-delivery-offer strong,html.app-mode .offer-ribbon.local-delivery-offer span,html.app-mode .offer-ribbon.local-delivery-offer a{display:none!important}
 html.app-mode .offer-ribbon.local-delivery-offer:before{content:"অফার";display:block;color:#b45309;font-size:clamp(25px,7vw,34px);font-weight:950;line-height:1.15;letter-spacing:.2px}
 html.app-mode .offer-ribbon.local-delivery-offer:after{content:"লোকাল ফ্রি ডেলিভারি";display:block;color:#1768d5;font-size:clamp(23px,6.2vw,31px);font-weight:950;line-height:1.25}
+
+
+/* v1.1.1 marketplace layout: match the supplied compact two-column shopping reference. */
+html.app-mode .hero{display:none!important}
+html.app-mode .offer-ribbon.local-delivery-offer{order:0;margin:10px 10px 8px;min-height:104px}
+html.app-mode .shop-nav.flip-category-strip{display:none!important}
+html.app-mode .desktop-offer-ticker{display:none!important}
+html.app-mode .desktop-category-hub{display:block!important;margin:8px 0 12px;padding:8px 0;background:transparent;border:0;box-shadow:none;overflow:hidden}
+html.app-mode .desktop-category-hub .category-hub-heading{padding:0 4px 8px}
+html.app-mode .desktop-category-hub .category-hub-heading h2{font-size:16px;margin:0}
+html.app-mode .desktop-category-hub .category-hub-heading p,html.app-mode .desktop-category-hub .category-hub-heading>a{display:none!important}
+html.app-mode .desktop-category-grid{display:flex!important;flex-wrap:nowrap;gap:9px;overflow-x:auto;overflow-y:hidden;padding:2px 3px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+html.app-mode .desktop-category-grid::-webkit-scrollbar{display:none}
+html.app-mode .desktop-category-grid a{flex:0 0 92px;min-width:92px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border:1px solid #e1e5ed;border-radius:12px;background:linear-gradient(180deg,#fff,#f4f5fa);box-shadow:0 2px 7px #1723370d;scroll-snap-align:start;text-align:center}
+html.app-mode .desktop-category-grid a>span{width:46px;height:46px;display:grid;place-items:center;border-radius:10px;background:#eef3ff;font-size:27px}
+html.app-mode .desktop-category-grid a>b{font-size:11px;line-height:1.25;white-space:normal}
+html.app-mode #products{margin-top:4px;padding:0;border:0;box-shadow:none;background:transparent}
+html.app-mode #products .section-head{margin:8px 2px 9px}
+html.app-mode #products .section-head h2{font-size:17px}
+html.app-mode #products .section-head .sub{display:none!important}
+html.app-mode .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;align-items:stretch}
+html.app-mode .grid .card{padding:6px;border:1px solid #e5e7eb;border-radius:5px;background:#fff;box-shadow:0 1px 3px #0000000c}
+html.app-mode .grid .card img,html.app-mode .grid .card .product-icon{width:100%;height:auto!important;aspect-ratio:1/1;object-fit:cover!important;border-radius:2px!important;background:#f7f7f7}
+html.app-mode .grid .card h3{font-size:12px;line-height:1.3;min-height:31px;margin:5px 1px 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.app-mode .grid .card p{font-size:10px;line-height:1.3;min-height:0;margin:3px 1px}
+html.app-mode .grid .card .tag{font-size:9px;margin-top:4px}
+html.app-mode .grid .card .price{font-size:15px;line-height:1.2}
+html.app-mode .grid .card .btn{min-height:32px;margin-top:5px;padding:6px 4px;font-size:11px;border-radius:4px}
+html.app-mode #productPagination{font-size:10px;padding:7px 0}
+html.app-mode main.wrap{padding:8px 7px 84px}
+html.app-mode .site-layout{display:block}
+html.app-mode .app-bottom-nav{left:0;right:0;bottom:0;width:100%;border-radius:0;min-height:64px}
+@media(min-width:700px){html.app-mode .grid{grid-template-columns:repeat(4,minmax(0,1fr))}html.app-mode .desktop-category-grid a{flex-basis:104px;min-width:104px}}
