@@ -862,3 +862,5 @@ html.app-mode .app-bottom-nav{left:0;right:0;bottom:0;width:100%;border-radius:0
 @media(min-width:700px){html.app-mode .grid{grid-template-columns:repeat(4,minmax(0,1fr))}html.app-mode .desktop-category-grid a{flex-basis:104px;min-width:104px}}
 
 /* v1.1.1 release candidate: compact two-column product cards and scrollable categories. */
+
+/* Release v1.1.1: verified Android marketplace layout. */
