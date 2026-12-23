@@ -3,7 +3,6 @@ plugins {
 }
 
 // Release signing values are supplied by GitHub Actions secrets.
-// Local debug builds remain usable without storing signing credentials in the repository.
 def releaseKeystorePath = System.getenv('ANDROID_KEYSTORE_FILE')
 def releaseKeystorePassword = System.getenv('ANDROID_KEYSTORE_PASSWORD')
 def releaseKeyAlias = System.getenv('ANDROID_KEY_ALIAS')
@@ -17,8 +16,8 @@ android {
         applicationId 'com.shivamnetwork.app'
         minSdk 23
         targetSdk 36
-        versionCode 12
-        versionName '1.1.1'
+        versionCode 13
+        versionName '1.1.2'
     }
 
     signingConfigs {
