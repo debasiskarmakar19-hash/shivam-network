@@ -1,5 +1,5 @@
 name: Build Shivam Network Android APK and AAB
-# Publish v1.1.2 only after package and signature verification passes.
+# Release Android v1.1.2 after package and signature verification passes.
 
 on:
   push:
