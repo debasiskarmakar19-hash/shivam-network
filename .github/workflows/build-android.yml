@@ -88,7 +88,7 @@ jobs:
           unzip -t "$APK"
           unzip -t "$AAB"
           BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
-          "$BUILD_TOOLS/aapt" dump badging "$APK" | grep -F "package: name='com.shivamnetwork.app' versionCode='11' versionName='1.1.1'"
+          "$BUILD_TOOLS/aapt" dump badging "$APK" | grep -F "package: name='com.shivamnetwork.app' versionCode='12' versionName='1.1.1'"
           "$BUILD_TOOLS/apksigner" verify --verbose "$APK"
           jarsigner -verify "$AAB"
           unzip -l "$APK" | grep -E 'classes.dex|AndroidManifest.xml'
