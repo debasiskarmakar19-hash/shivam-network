@@ -72,7 +72,9 @@ assert.ok(adminJs.includes('api("/api/admin/site-settings")'), "Admin settings m
 assert.ok(serverJs.includes('app.put("/api/admin/site-settings"') && serverJs.includes('app.get("/api/site-settings"'), "Public and protected website settings APIs are missing.");
 assert.ok(site.includes('id="siteShareButton"') && site.includes("navigator.share"), "Customer website share action is missing.");
 assert.ok(site.includes("site-products-first") && site.includes("--product-columns"), "Product-first responsive storefront layout is missing.");
-assert.ok(site.includes('href="/white-marketplace.css?v=2"'), "White customer marketplace stylesheet is missing.");
+assert.ok(site.includes('href="/white-marketplace.css?v=3"'), "White customer marketplace stylesheet is missing.");
+assert.equal(read("flipkart-storefront.css"), read("public/flipkart-storefront.css"), "Root and backend marketplace styles must stay identical.");
+assert.equal(read("white-marketplace.css"), read("public/white-marketplace.css"), "Root and backend white marketplace styles must stay identical.");
 assert.ok(read("white-marketplace.css").includes('grid-template-areas:"content sidebar"'), "Desktop right-side navigation layout is missing.");
 assert.ok(read("white-marketplace.css").includes(".app-bottom-nav{position:fixed"), "Fixed five-item mobile navigation styling is missing.");
 
