@@ -106,3 +106,19 @@ jobs:
           path: release/*
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish GitHub release v1.1.0
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release Android v1.1.0')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.1.0
+          name: Shivam Network Android App v1.1.0
+          target_commitish: ${{ github.sha }}
+          files: |
+            release/ShivamNetwork-1.1.0-release.apk
+            release/ShivamNetwork-1.1.0-release.aab
+            release/SHA256SUMS.txt
+          generate_release_notes: true
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
