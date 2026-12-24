@@ -1,5 +1,6 @@
 name: Build Shivam Network Android APK and AAB
 # Release Android v1.2.1 after package and signature verification passes.
+# Release trigger commit is intentionally named Release Android v1.2.1.
 
 on:
   push:
