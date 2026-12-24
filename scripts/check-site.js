@@ -9,6 +9,8 @@ const adminHtml = read("public/admin.html");
 const adminJs = read("public/admin.js");
 const serverJs = read("server.js");
 assert.equal(site, backendSite, "Root and backend storefront copies must stay identical.");
+assert.ok(site.includes("async function fetchAPI(url,options={})"), "Public API GET requests must retry temporary network and Render wake-up failures.");
+assert.ok(!site.includes('🎧 মোবাইল অ্যাকসেসরিজ<span>সব ধরনের দৈনন্দিন অ্যাকসেসরিজ</span>'), "The unwanted accessories promo card must stay removed.");
 assert.ok(site.includes("function displayCategory(value)"), "Storefront must normalize category labels.");
 assert.ok(site.includes("function displayDescription(product)"), "Storefront must guard against known mismatched product copy.");
 assert.ok(site.includes("20W ফাস্ট USB চার্জার। কেনার আগে"), "Charger fallback copy must avoid unrelated earbud playtime claims.");
