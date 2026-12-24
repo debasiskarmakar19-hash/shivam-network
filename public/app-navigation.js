@@ -19,8 +19,12 @@
     page.querySelector("#appCategoryBack").addEventListener("click", showHome);
     page.querySelector("#appCategorySearch").addEventListener("input", renderCategoryList);
     page.querySelector("#appCategoryList").addEventListener("click", (event) => {
-      const button = event.target.closest("[data-app-category]");
-      if (button) selectCategory(button.dataset.appCategory);
+      const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+      const button = target?.closest("[data-app-category]");
+      if (!button) return;
+      event.preventDefault();
+      event.stopPropagation();
+      selectCategory(button.dataset.appCategory);
     });
     return page;
   }
@@ -28,9 +32,14 @@
     const root = document.getElementById("appCategoryList");
     const query = (document.getElementById("appCategorySearch")?.value || "").trim().toLocaleLowerCase();
     if (!root) return;
-    const rows = [...new Set((products || []).map((p) => String(p.category || "অন্যান্য").trim() || "অন্যান্য"))]
-      .sort((a, b) => a.localeCompare(b, "bn"))
-      .map((name) => ({ name, count: (products || []).filter((p) => (String(p.category || "অন্যান্য").trim() || "অন্যান্য") === name).length }))
+    const counts = new Map();
+    (products || []).forEach((product) => {
+      const name = displayCategory(product.category || "অন্যান্য");
+      counts.set(name, (counts.get(name) || 0) + 1);
+    });
+    const rows = [...counts.entries()]
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => a.name.localeCompare(b.name, "bn"))
       .filter((row) => !query || row.name.toLocaleLowerCase().includes(query));
     root.innerHTML = rows.length ? rows.map((row) =>
       '<button type="button" class="app-category-row" data-app-category="' + escapeHTML(row.name) + '"><span class="app-category-icon">' + iconFor(row.name) + '</span><span class="app-category-copy"><b>' + escapeHTML(row.name) + '</b><small>' + row.count + 'টি পণ্য</small></span><span class="app-category-arrow">›</span></button>'
@@ -48,7 +57,8 @@
   }
   function selectCategory(name) {
     if (!isApp()) return;
-    category = name;
+    // Use the same canonical category label as the storefront product filter.
+    category = displayCategory(name);
     const search = document.getElementById("search");
     if (search) search.value = "";
     render();
