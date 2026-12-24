@@ -18,3 +18,5 @@ th{background:#f3f6fb;color:#30415b}
 td,th{padding:11px 10px}
 .view h2{color:#1c2d48}
 @media(max-width:800px){.sidebar{border-radius:8px}.sidebar nav{padding:4px}.navbtn{width:auto;margin:2px}.panel{padding:13px}.table-wrap{overflow:auto}}
+/* Compact product photos in the admin inventory dashboard only */
+#products .thumb{width:32px;height:32px;max-width:32px;max-height:32px;object-fit:contain;border-radius:6px}
