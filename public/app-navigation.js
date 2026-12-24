@@ -38,13 +38,6 @@
   }
   function showCategories() {
     if (!isApp()) return;
-    const categoryHub = document.querySelector(".desktop-category-hub");
-    const appHero = document.querySelector(".hero");
-    const deliveryOffer = document.querySelector(".offer-ribbon.local-delivery-offer");
-    if (categoryHub && categoryHub.parentNode) {
-      if (appHero) categoryHub.parentNode.insertBefore(appHero, categoryHub);
-      if (deliveryOffer) categoryHub.parentNode.insertBefore(deliveryOffer, categoryHub);
-    }
     if (appProfileOpen) window.closeCustomerAccount();
     clearPageModes();
     document.body.classList.add("app-page-category");
@@ -104,6 +97,13 @@
   }
   document.addEventListener("DOMContentLoaded", function () {
     if (!isApp()) return;
+    const categoryHub = document.querySelector(".desktop-category-hub");
+    const appHero = document.querySelector(".hero");
+    const deliveryOffer = document.querySelector(".offer-ribbon.local-delivery-offer");
+    if (categoryHub && categoryHub.parentNode) {
+      if (appHero) categoryHub.parentNode.insertBefore(appHero, categoryHub);
+      if (deliveryOffer) categoryHub.parentNode.insertBefore(deliveryOffer, categoryHub);
+    }
     document.querySelector('[data-app-nav="category"]')?.addEventListener("click", function (event) {
       event.preventDefault(); showCategories();
     });
