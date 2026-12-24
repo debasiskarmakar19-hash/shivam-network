@@ -168,6 +168,14 @@ body.site-hide-category-hub .desktop-category-hub{display:block!important}
 @media(max-width:560px){.category-products-heading h3{font-size:15px}.category-products-heading button{font-size:11px;padding:7px 9px}.category-products-grid{gap:8px}.app-download-footer{flex-wrap:wrap}}
 </style>
 <link rel="stylesheet" href="/white-marketplace.css?v=3">
+
+<style id="customer-private-account-visibility">
+/* Keep login/profile panels and every tab marked hidden out of all storefront pages. */
+[hidden]{display:none!important}
+#accountPanel[hidden],#accountLogin[hidden],#profileArea[hidden]{display:none!important}
+/* Credentials are only shown inside the Account login form; passwords stay masked. */
+#loginPassword,#memberCurrentPassword,#memberNewPassword,#memberConfirmPassword{-webkit-text-security:disc}
+</style>
 </head>
 <body>
 <header class="top flip-header">
