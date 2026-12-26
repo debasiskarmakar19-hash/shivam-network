@@ -23,7 +23,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 public class MainActivity extends Activity {
-    private static final String HOME = "https://shivam-network-0hnp.onrender.com/?app=1";
+    private static final String HOME = "https://shivam-network-0hnp.onrender.com/?app=1&app_version=1.2.4";
     private WebView webView;
     private ProgressBar loadingBar;
     private View errorPanel;
@@ -68,7 +68,7 @@ public class MainActivity extends Activity {
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(true);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        settings.setUserAgentString(settings.getUserAgentString() + " ShivamNetworkAndroid/1.2.2");
+        settings.setUserAgentString(settings.getUserAgentString() + " ShivamNetworkAndroid/1.2.4");
 
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false);
@@ -129,6 +129,8 @@ public class MainActivity extends Activity {
         });
 
         if (state == null) {
+            // Fetch the latest storefront HTML, JavaScript and CSS on every fresh app launch.
+            webView.clearCache(true);
             webView.loadUrl(HOME);
         } else {
             webView.restoreState(state);
@@ -159,6 +161,7 @@ public class MainActivity extends Activity {
         retry.setText("আবার চেষ্টা করুন");
         retry.setOnClickListener(v -> {
             errorPanel.setVisibility(View.GONE);
+            webView.clearCache(true);
             webView.loadUrl(HOME);
         });
         LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(
