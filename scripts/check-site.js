@@ -52,6 +52,7 @@ assert.ok(site.includes('id="couponCodeInput"') && site.includes('id="applyCoupo
 assert.ok(site.includes('id="publicTrackForm"') && serverJs.includes('app.post("/api/track/order"'), "Customer order ID tracking with phone verification is missing.");
 assert.ok(adminHtml.includes('id="couponForm"') && adminJs.includes("async function loadCoupons"), "Admin coupon manager is missing.");
 assert.ok(serverJs.includes("couponDiscountType") && serverJs.includes("orderDiscount"), "Coupon discount details must be persisted and returned with the order.");
+assert.ok(serverJs.includes('const model=!configuredModel||configuredModel==="gemini-helium"?"gemini-3.8-flash":configuredModel;'), "Gemini server model must use a documented model for legacy configuration.");
 assert.ok(site.includes('id="masterPromoBanner"') && serverJs.includes("promoBannerEnabled"), "Admin-controlled master promo banner is missing.");
 assert.ok(serverJs.includes('app.get("/api/admin/session",requireFirebase,adminOnly'), "Admin session verification endpoint must require an authorized Admin UID.");
 assert.ok(adminJs.includes('fetch("/api/admin/session"'), "Admin dashboard must verify server-side Admin permission before showing the dashboard.");
