@@ -2,6 +2,7 @@
 "use strict";
 if(document.getElementById("shivam-ai-launcher"))return;
 const admin=location.pathname.toLowerCase().includes("admin")||!!document.getElementById("loginPanel");
+const AI_API_BASE="https://shivam-network-backend.onrender.com";
 const style=document.createElement("style");
 style.textContent=`
 #shivam-ai-launcher{position:fixed;right:18px;bottom:22px;z-index:99990;border:0;border-radius:999px;background:#2858d8;color:#fff;padding:13px 18px;font:700 14px system-ui;box-shadow:0 8px 28px #101d4244;cursor:pointer}
@@ -43,7 +44,7 @@ form.addEventListener("submit",async event=>{
    if(!user)throw Error("Admin Panel-এ আবার লগইন করুন।");
    headers.Authorization="Bearer "+await user.getIdToken();
   }
-  const response=await fetch(admin?"/api/admin/ai/chat":"/api/ai/shop",{method:"POST",headers,body:JSON.stringify({message}),cache:"no-store"});
+  const response=await fetch(AI_API_BASE+(admin?"/api/admin/ai/chat":"/api/ai/shop"),{method:"POST",headers,body:JSON.stringify({message}),cache:"no-store"});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw Error(data.error||"AI উত্তর দিতে পারেনি।");
   pending.textContent=data.answer||"উত্তর পাওয়া যায়নি।";
