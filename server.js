@@ -143,10 +143,12 @@ const geminiChatLimit=rateLimit({windowMs:60*1000,limit:12,standardHeaders:true,
 async function callGemini(systemInstruction,input){
  const apiKey=String(process.env.GEMINI_API_KEY||"").trim();
  if(!apiKey)throw Object.assign(Error("Gemini API Key Render Environment-এ সেট করা নেই।"),{status:503});
+ const configuredModel=String(process.env.GEMINI_MODEL||"").trim();
+ const model=!configuredModel||configuredModel==="gemini-helium"?"gemini-3.8-flash":configuredModel;
  const response=await fetch("https://generativelanguage.googleapis.com/v1beta/interactions",{
   method:"POST",
   headers:{"x-goog-api-key":apiKey,"Content-Type":"application/json","Api-Revision":"2026-05-20"},
-  body:JSON.stringify({model:process.env.GEMINI_MODEL||"gemini-helium",system_instruction:systemInstruction,input,generation_config:{max_output_tokens:700}}),
+  body:JSON.stringify({model,system_instruction:systemInstruction,input,generation_config:{max_output_tokens:700}}),
   signal:AbortSignal.timeout(25000)
  });
  const data=await response.json().catch(()=>({}));
