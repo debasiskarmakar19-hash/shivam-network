@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 if(document.getElementById("shivam-ai-launcher"))return;
-const admin=location.pathname.toLowerCase().includes("admin");
+const admin=location.pathname.toLowerCase().includes("admin")||!!document.getElementById("loginPanel");
 const style=document.createElement("style");
 style.textContent=`
 #shivam-ai-launcher{position:fixed;right:18px;bottom:22px;z-index:99990;border:0;border-radius:999px;background:#2858d8;color:#fff;padding:13px 18px;font:700 14px system-ui;box-shadow:0 8px 28px #101d4244;cursor:pointer}
