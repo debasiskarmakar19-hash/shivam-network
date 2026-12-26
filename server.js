@@ -133,7 +133,8 @@ async function callGemini(systemInstruction,input){
   throw Object.assign(Error(response.status===429?"AI ব্যবহারের সীমা সাময়িকভাবে পূর্ণ হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।":"Gemini AI এখন উত্তর দিতে পারছে না। API Key ও AI Studio access পরীক্ষা করুন।"),{status:502});
  }
  const interaction=data.interaction||data;
- const answer=interaction.output_text||data.output_text||"";
+ const outputBlocks=[...(Array.isArray(interaction.output)?interaction.output:[]),...(Array.isArray(interaction.steps)?interaction.steps.flatMap(step=>Array.isArray(step.content)?step.content:[]):[])];
+ const answer=interaction.output_text||data.output_text||outputBlocks.filter(block=>block&&block.type==="text"&&typeof block.text==="string").map(block=>block.text).join("\\n");
  if(typeof answer!=="string"||!answer.trim())throw Object.assign(Error("AI থেকে উত্তর পাওয়া যায়নি। আবার চেষ্টা করুন।"),{status:502});
  return answer.trim().slice(0,5000);
 }
