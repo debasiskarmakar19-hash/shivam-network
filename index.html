@@ -337,7 +337,7 @@ function renderCategories(){
 }
 function renderPagination(total){const nav=document.getElementById("productPagination");if(nav)nav.textContent=total?"মোট "+total+"টি পণ্য দেখানো হচ্ছে":"";}
 function renderProductCard(p){
- const image=p.image&&/^(https?:\\/\\/|data:image\\/jpeg;base64,)/i.test(p.image)?'<img src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy">':'<div class="product-icon" aria-hidden="true">'+iconFor(p.cat)+'</div>';
+ const image=p.image&&(p.image.startsWith("https://")||p.image.startsWith("http://")||p.image.startsWith("data:image/jpeg;base64,"))?'<img src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy">':'<div class="product-icon" aria-hidden="true">'+iconFor(p.cat)+'</div>';
  const stockText=p.stock>0?tr('স্টক: ')+p.stock:tr('স্টক নেই');
  return '<article class="card compact-product-card" data-open-product="'+escapeHTML(p.id)+'" tabindex="0" role="button" aria-label="'+escapeHTML(p.name)+' বিস্তারিত দেখুন">'+image+'<span class="tag">'+escapeHTML(displayCategory(p.category||categoryLabels[p.cat]))+'</span><h3>'+escapeHTML(p.name)+'</h3><p class="compact-product-description">'+escapeHTML(displayDescription(p))+'</p><p class="compact-product-price">₹'+Number(p.price||0).toLocaleString("en-IN")+(p.mrp>p.price?' <del>₹'+Number(p.mrp).toLocaleString("en-IN")+'</del>':"")+'</p><p class="compact-product-stock">'+stockText+'</p><span class="compact-product-open">বিস্তারিত দেখুন →</span></article>';
 }
