@@ -82,7 +82,7 @@
         const logout = entry.id === "accountLogoutHome" ? ' data-account-logout="true"' : "";
         const label = entry.querySelector("span:nth-child(2)")?.innerText || entry.innerText;
         const icon = entry.querySelector("span:first-child")?.innerText || "•";
-        return '<button type="button" class="account-submenu-item" data-account-tab="' + escapeHTML(tab) + '"' + logout + '><span class="account-submenu-icon">' + escapeHTML(icon) + '</span><span>' + escapeHTML(label.replace(/\\s+/g, " ").trim()) + '</span><i>›</i></button>';
+        return '<button type="button" class="account-submenu-item" data-account-tab="' + escapeHTML(tab) + '"' + logout + '><span class="account-submenu-icon">' + escapeHTML(icon) + '</span><span>' + escapeHTML(label.replace(/\s+/g, " ").trim()) + '</span><i>›</i></button>';
       }).join("");
     }
     if (accountLink && accountMenu) {
