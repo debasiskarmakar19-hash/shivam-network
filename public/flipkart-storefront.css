@@ -220,3 +220,6 @@ body{padding-bottom:90px}
 @media(max-width:900px){#productGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:650px){#productGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#productGrid .compact-product-card{padding:7px;gap:4px}#productGrid .compact-product-card>img,#productGrid .compact-product-card>.product-icon{height:82px}#productGrid .compact-product-card h3{font-size:11px}#productGrid .compact-product-card .compact-product-description{font-size:10px}#productGrid .compact-product-card .compact-product-price{font-size:12px}#productGrid .compact-product-card .compact-product-stock{font-size:9px}#productGrid .compact-product-card .compact-product-open{font-size:10px}}
 @media(max-width:380px){#productGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#productGrid .compact-product-card>img,#productGrid .compact-product-card>.product-icon{height:96px}}
+
+/* Customer request: remove the Shop by Category strip; keep the existing offer ribbon unchanged. */
+.top-category-rail,#desktopCategoryGrid,.desktop-category-hub{display:none!important}
