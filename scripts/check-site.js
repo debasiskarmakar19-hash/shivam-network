@@ -83,6 +83,8 @@ assert.ok(site.includes("site-products-first") && site.includes("--product-colum
 assert.ok(site.includes("data-open-product") && site.includes("function openProductDetails(id)"), "Product cards must open product details when tapped.");
 assert.ok(site.includes("Buy Now · এখনই কিনুন"), "Product details must include a Buy Now action.");
 assert.ok(!site.includes("<h2>Shop by Category</h2>") && !site.includes('<section class="feature-catalog"'), "Customer category hub and category tiles must remain removed.");
+assert.ok(read("flipkart-storefront.css").includes(".top-category-rail,#desktopCategoryGrid,.desktop-category-hub{display:none!important}"), "Customer Shop by Category strip must stay hidden.");
+assert.ok(site.includes('<div class="offer-ribbon local-delivery-offer"><strong>🎁 চলতি অফার</strong>') && site.includes(">অফার জানুন</a>"), "Existing customer offer ribbon must be preserved.");
 assert.ok(read("flipkart-storefront.css").includes("#productGrid{grid-template-columns:repeat(5"), "Compact desktop product grid is missing.");
 assert.ok(read("flipkart-storefront.css").includes("repeat(3,minmax(0,1fr))"), "Compact mobile product grid is missing.");
 assert.ok(!site.includes("গড়বেতা পর্যন্ত লোকাল ফ্রি ডেলিভারি"), "Local free-delivery offer copy must stay removed.");
