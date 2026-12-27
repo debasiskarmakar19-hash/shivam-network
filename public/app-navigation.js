@@ -1,4 +1,4 @@
-/* Dedicated Android app navigation for Shivam Network. */
+/* Direct-to-products Android app navigation for Shivam Network. */
 (function () {
   "use strict";
   const isApp = () => document.documentElement.classList.contains("app-mode");
@@ -7,68 +7,7 @@
     navItems().forEach((item) => item.classList.remove("active"));
     document.getElementById(id)?.classList.add("active");
   };
-  const clearPageModes = () => document.body.classList.remove("app-page-category", "app-page-products", "app-page-orders", "app-page-cart", "app-account-detail");
-  function ensureCategoryPage() {
-    let page = document.getElementById("appCategoryPage");
-    if (page) return page;
-    page = document.createElement("section");
-    page.id = "appCategoryPage";
-    page.setAttribute("aria-label", "পণ্যের ক্যাটাগরি");
-    page.innerHTML = '<header class="app-category-head"><button type="button" id="appCategoryBack" aria-label="হোমে ফিরুন">←</button><div><b>ক্যাটাগরি</b><small>কী কিনতে চান বেছে নিন</small></div></header><label class="app-category-search"><span>⌕</span><input id="appCategorySearch" type="search" placeholder="ক্যাটাগরি খুঁজুন…" autocomplete="off"></label><div id="appCategoryList" class="app-category-list" aria-live="polite"></div>';
-    document.body.appendChild(page);
-    page.querySelector("#appCategoryBack").addEventListener("click", showHome);
-    page.querySelector("#appCategorySearch").addEventListener("input", renderCategoryList);
-    page.querySelector("#appCategoryList").addEventListener("click", (event) => {
-      const target = event.target instanceof Element ? event.target : event.target?.parentElement;
-      const button = target?.closest("[data-app-category]");
-      if (!button) return;
-      event.preventDefault();
-      event.stopPropagation();
-      selectCategory(button.dataset.appCategory);
-    });
-    return page;
-  }
-  function renderCategoryList() {
-    const root = document.getElementById("appCategoryList");
-    const query = (document.getElementById("appCategorySearch")?.value || "").trim().toLocaleLowerCase();
-    if (!root) return;
-    const counts = new Map();
-    (products || []).forEach((product) => {
-      const name = displayCategory(product.category || "অন্যান্য");
-      counts.set(name, (counts.get(name) || 0) + 1);
-    });
-    const rows = [...counts.entries()]
-      .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => a.name.localeCompare(b.name, "bn"))
-      .filter((row) => !query || row.name.toLocaleLowerCase().includes(query));
-    root.innerHTML = rows.length ? rows.map((row) =>
-      '<button type="button" class="app-category-row" data-app-category="' + escapeHTML(row.name) + '"><span class="app-category-icon">' + iconFor(row.name) + '</span><span class="app-category-copy"><b>' + escapeHTML(row.name) + '</b><small>' + row.count + 'টি পণ্য</small></span><span class="app-category-arrow">›</span></button>'
-    ).join("") : '<div class="empty">' + ((products || []).length ? "এই নামে কোনো ক্যাটাগরি নেই।" : "এখনও কোনো পণ্য যোগ করা হয়নি।") + '</div>';
-  }
-  function showCategories() {
-    if (!isApp()) return;
-    if (appProfileOpen) window.closeCustomerAccount();
-    clearPageModes();
-    document.body.classList.add("app-page-category");
-    activate("appCategoryNav");
-    ensureCategoryPage();
-    renderCategoryList();
-    window.scrollTo(0, 0);
-  }
-  function selectCategory(name) {
-    if (!isApp()) return;
-    // Use the same canonical category label as the storefront product filter.
-    category = displayCategory(name);
-    const search = document.getElementById("search");
-    if (search) search.value = "";
-    render();
-    document.body.classList.remove("app-page-category");
-    document.body.classList.add("app-page-products");
-    const heading = document.querySelector("#products .section-head h2");
-    if (heading) heading.textContent = name;
-    activate("appCategoryNav");
-    window.scrollTo(0, 0);
-  }
+  const clearPageModes = () => document.body.classList.remove("app-page-products", "app-page-orders", "app-page-cart", "app-account-detail");
   function showHome() {
     if (!isApp()) return;
     clearPageModes();
@@ -78,7 +17,7 @@
     if (search) search.value = "";
     render();
     const heading = document.querySelector("#products .section-head h2");
-    if (heading) heading.textContent = "সব মোবাইল অ্যাকসেসরিজ";
+    if (heading) heading.textContent = "সব পণ্য";
     activate("appHomeNav");
     window.scrollTo(0, 0);
   }
@@ -107,16 +46,8 @@
   }
   document.addEventListener("DOMContentLoaded", function () {
     if (!isApp()) return;
-    const categoryHub = document.querySelector(".desktop-category-hub");
-    const appHero = document.querySelector(".hero");
-    const deliveryOffer = document.querySelector(".offer-ribbon.local-delivery-offer");
-    if (categoryHub && categoryHub.parentNode) {
-      if (appHero) categoryHub.parentNode.insertBefore(appHero, categoryHub);
-      if (deliveryOffer) categoryHub.parentNode.insertBefore(deliveryOffer, categoryHub);
-    }
-    document.querySelector('[data-app-nav="category"]')?.addEventListener("click", function (event) {
-      event.preventDefault(); showCategories();
-    });
+    /* The app always opens on the complete product catalogue, never a category screen. */
+    showHome();
     document.querySelector('[data-app-nav="home"]')?.addEventListener("click", function (event) {
       event.preventDefault(); showHome();
     });
@@ -139,7 +70,7 @@
       }
     });
 
-    /* Flipkart/Meesho-style account menu: expand account activities inside the main left drawer. */
+    /* Account activities remain grouped inside the existing left drawer. */
     const accountLink = document.getElementById("sidebarAccountLink");
     const accountMenu = document.getElementById("accountSubmenu");
     const accountHome = document.getElementById("accountHomeList");
@@ -151,7 +82,7 @@
         const logout = entry.id === "accountLogoutHome" ? ' data-account-logout="true"' : "";
         const label = entry.querySelector("span:nth-child(2)")?.innerText || entry.innerText;
         const icon = entry.querySelector("span:first-child")?.innerText || "•";
-        return '<button type="button" class="account-submenu-item" data-account-tab="' + escapeHTML(tab) + '"' + logout + '><span class="account-submenu-icon">' + escapeHTML(icon) + '</span><span>' + escapeHTML(label.replace(/\s+/g, " ").trim()) + '</span><i>›</i></button>';
+        return '<button type="button" class="account-submenu-item" data-account-tab="' + escapeHTML(tab) + '"' + logout + '><span class="account-submenu-icon">' + escapeHTML(icon) + '</span><span>' + escapeHTML(label.replace(/\\s+/g, " ").trim()) + '</span><i>›</i></button>';
       }).join("");
     }
     if (accountLink && accountMenu) {
@@ -177,10 +108,7 @@
           accountLink.classList.toggle("expanded", opening);
           return;
         }
-        // A tap anywhere outside the account heading and its submenu collapses it.
-        if (!accountMenu.hidden && !event.target.closest("#accountSubmenu")) {
-          closeAccountSubmenu();
-        }
+        if (!accountMenu.hidden && !event.target.closest("#accountSubmenu")) closeAccountSubmenu();
       }, true);
       accountMenu.addEventListener("click", (event) => {
         const item = event.target.closest("[data-account-tab]");
