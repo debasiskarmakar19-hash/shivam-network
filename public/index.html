@@ -195,6 +195,14 @@ body.customer-authenticated #accountLogin{display:none!important}
 </header>
 
 
+<nav id="appCategoryRail" class="top-category-rail" aria-label="পণ্যের ক্যাটাগরি" hidden><div class="top-category-inner">
+ <a href="#products" class="top-category-item" data-category="চার্জার"><span>🔌</span><b>চার্জার</b></a>
+ <a href="#products" class="top-category-item" data-category="ডেটা কেবল"><span>🔗</span><b>ডাটা কেবল</b></a>
+ <a href="#products" class="top-category-item" data-category="টেম্পার্ড গ্লাস"><span>🛡️</span><b>টেম্পার্ড গ্লাস</b></a>
+ <a href="#products" class="top-category-item" data-category="মোবাইল কভার"><span>📱</span><b>মোবাইল কভার</b></a>
+ <a href="#products" class="top-category-item" data-category="হেডফোন ও ইয়ারফোন"><span>🎧</span><b>হেডফোন/ইয়ারফোন</b></a>
+ <a href="#products" class="top-category-item" data-category="TWS ইয়ারবাডস"><span>🎵</span><b>এয়ারবাড</b></a>
+</div></nav>
 <section class="hero" id="home"><div class="hero-inner">
  <div class="eyebrow">আপনার আপনজনের দোকান</div>
  <h1>মোবাইল, অ্যাকসেসরিজ ও রিপেয়ারিং—সব এক ঠিকানায়</h1>
@@ -402,9 +410,22 @@ document.getElementById("cart").addEventListener("click",e=>{
  renderCart();
 });
 document.getElementById("search").addEventListener("input",()=>{currentPage=1;render()});
-document.getElementById("productPagination").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;const q=document.getElementById("search").value.trim().toLocaleLowerCase(),filtered=products.filter(p=>(category==="all"||p.category===category)&&(p.name+" "+p.desc+" "+p.category).toLocaleLowerCase().includes(q)),pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));const v=b.dataset.page;currentPage=v==="prev"?Math.max(1,currentPage-1):v==="next"?Math.min(pages,currentPage+1):Math.max(1,Math.min(pages,Number(v)||1));render();document.getElementById("products").scrollIntoView({behavior:"smooth",block:"start"})});
+document.getElementById("productPagination").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;const q=document.getElementById("search").value.trim().toLocaleLowerCase(),filtered=products.filter(p=>(category==="all"||categoryMatches(p.category,category))&&(p.name+" "+p.desc+" "+p.category).toLocaleLowerCase().includes(q)),pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));const v=b.dataset.page;currentPage=v==="prev"?Math.max(1,currentPage-1):v==="next"?Math.min(pages,currentPage+1):Math.max(1,Math.min(pages,Number(v)||1));render();document.getElementById("products").scrollIntoView({behavior:"smooth",block:"start"})});
 
 const APP_MODE=/ShivamNetworkAndroid/i.test(navigator.userAgent)||new URLSearchParams(location.search).get("app")==="1";
+const appCategoryRail=document.getElementById("appCategoryRail");
+if(APP_MODE&&appCategoryRail){
+ appCategoryRail.hidden=false;
+ appCategoryRail.addEventListener("click",e=>{
+  const link=e.target.closest("[data-category]");
+  if(!link)return;
+  e.preventDefault();
+  category=link.dataset.category||"all";
+  appCategoryRail.querySelectorAll("[data-category]").forEach(item=>item.classList.toggle("active",item===link));
+  currentPage=1;render();
+  document.getElementById("products").scrollIntoView({behavior:"smooth",block:"start"});
+ });
+}
 const customerFirebaseConfig={apiKey:"AIzaSyCzZletuSiNTTJL35Du0wuQUEAWDUwjd5M",authDomain:"shivam-network.firebaseapp.com",projectId:"shivam-network",storageBucket:"shivam-network.firebasestorage.app",messagingSenderId:"473012818153",appId:"1:473012818153:web:6f62a44ddff48c84b36078"};
 let customerAuth=null,confirmationResult=null,recaptchaVerifier=null,customerProfile=null;
 if(APP_MODE){try{if(!firebase.apps.length)firebase.initializeApp(customerFirebaseConfig);customerAuth=firebase.auth();customerAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(console.warn)}catch(err){console.warn("Customer login setup:",err)}}
