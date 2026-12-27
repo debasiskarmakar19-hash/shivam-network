@@ -959,3 +959,19 @@ html.app-mode body{padding-bottom:calc(94px + env(safe-area-inset-bottom))!impor
  html.app-mode .desktop-category-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
  html.app-mode .category-products-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
+
+
+/* User-requested removal: no category tab, category page, or category chooser in customer app. */
+html.app-mode #appCategoryNav,
+html.app-mode #appCategoryPage,
+html.app-mode .app-category-head,
+html.app-mode .app-category-search,
+html.app-mode .app-category-list,
+html.app-mode .top-category-rail,
+html.app-mode .flip-category-strip,
+html.app-mode .desktop-category-hub,
+html.app-mode #desktopCategoryGrid,
+html.app-mode .feature-catalog,
+html.app-mode .site-sidebar .side-cat-title,
+html.app-mode .site-sidebar #filters { display:none!important; }
+html.app-mode .app-bottom-nav { grid-template-columns:repeat(4,minmax(0,1fr))!important; }
