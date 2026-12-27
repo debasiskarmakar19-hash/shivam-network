@@ -193,10 +193,7 @@ body.customer-authenticated #accountLogin{display:none!important}
   </div>
  </div>
 </header>
-<section class="desktop-category-hub" aria-label="শপিং ক্যাটাগরি">
-   <div class="category-hub-heading"><div><h2>Shop by Category</h2><p>আপনার প্রয়োজনীয় পণ্যটি ক্যাটাগরি থেকে বেছে নিন</p></div><a href="#products" data-select-category="all">সব পণ্য দেখুন →</a></div>
-   <div class="desktop-category-grid" id="desktopCategoryGrid"></div>
-  </section>
+
 <nav class="top-category-rail" aria-label="সব পণ্যের ক্যাটাগরি"><div class="top-category-inner" id="topCategoryInner"><a href="#products" data-select-category="all" class="top-category-item active"><span>🏠</span><b>সব পণ্য</b></a></div></nav>
 
 <section class="hero" id="home"><div class="hero-inner">
@@ -711,7 +708,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  document.getElementById("accountBackButton")?.addEventListener("click",()=>{if(panel)panel.hidden=true;});
  document.getElementById("appCategoryNav")?.addEventListener("click",event=>{
    event.preventDefault();
-   document.getElementById("desktopCategoryGrid")?.scrollIntoView({behavior:"smooth",block:"start"});
+   document.getElementById("products")?.scrollIntoView({behavior:"smooth",block:"start"});
  });
  document.querySelector('.flip-actions a[href="#accountPanel"]')?.addEventListener("click",event=>{
    event.preventDefault();showAccount();
