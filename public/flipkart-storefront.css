@@ -223,3 +223,32 @@ body{padding-bottom:90px}
 
 /* Customer request: remove the Shop by Category strip; keep the existing offer ribbon unchanged. */
 .top-category-rail,#desktopCategoryGrid,.desktop-category-hub{display:none!important}
+
+/* Screenshot-approved customer home: retain blue header and blue hero, remove every customer category area. */
+.top-category-rail,.flip-category-strip,#desktopCategoryGrid,.desktop-category-hub,.feature-catalog,
+.site-sidebar .side-cat-title,#filters,.trust{display:none!important}
+.site-layout{display:block!important}
+.site-content{width:100%;min-width:0}
+#products{margin-top:14px}
+@media(max-width:650px){
+  .top.flip-header{padding:12px 14px}
+  .flip-head-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+  .flip-head-inner>.menu-toggle{grid-column:1;grid-row:1}
+  .flip-header .brand{grid-column:2;grid-row:1;min-width:0;font-size:21px}
+  .flip-actions{grid-column:3;grid-row:1;gap:8px;margin:0}
+  .flip-actions a,.flip-actions button{font-size:11px;padding:6px 5px}
+  .flip-actions a:first-child,.flip-actions a:last-of-type,#installApp{display:none}
+  .flip-search{grid-column:1/-1;grid-row:2;width:100%;max-width:none;height:52px;border-radius:18px}
+  .flip-search .search{font-size:17px}
+  .hero{margin:16px 12px 0;padding:30px 22px;border-radius:30px;background:linear-gradient(125deg,#123b9d 0%,#1765d5 100%);color:#fff;overflow:hidden}
+  .hero-inner{max-width:none}
+  .hero .eyebrow{color:#ffe58b;font-size:15px;letter-spacing:0}
+  .hero h1{color:#fff;font-size:clamp(27px,7vw,39px);line-height:1.28;margin:14px 0}
+  .hero p{color:#eef4ff;font-size:15px;line-height:1.8}
+  .hero .btn{background:#ffe58b;color:#17366f;border-radius:18px;min-height:54px;flex:1}
+  .hero .btn.ghost{background:#ffffff18;color:#fff;border:2px solid #ffffff66}
+  .offer-ribbon{margin:12px 12px 0;padding:14px 16px;border-radius:16px}
+  .offer-ribbon a{width:auto}
+  .wrap{padding:14px 10px}
+  #products{padding:10px;margin-top:0}
+}
