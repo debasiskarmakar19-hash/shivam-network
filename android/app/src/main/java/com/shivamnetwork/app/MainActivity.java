@@ -23,7 +23,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 public class MainActivity extends Activity {
-    private static final String HOME = "https://shivam-network-0hnp.onrender.com/?app=1&app_version=1.2.4";
+    private static final String HOME = "https://shivam-network-0hnp.onrender.com/?app=1&app_version=1.2.5";
     private WebView webView;
     private ProgressBar loadingBar;
     private View errorPanel;
@@ -68,7 +68,7 @@ public class MainActivity extends Activity {
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(true);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        settings.setUserAgentString(settings.getUserAgentString() + " ShivamNetworkAndroid/1.2.4");
+        settings.setUserAgentString(settings.getUserAgentString() + " ShivamNetworkAndroid/1.2.5");
 
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false);
