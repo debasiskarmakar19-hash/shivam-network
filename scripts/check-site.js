@@ -80,6 +80,12 @@ assert.ok(adminJs.includes('api("/api/admin/site-settings")'), "Admin settings m
 assert.ok(serverJs.includes('app.put("/api/admin/site-settings"') && serverJs.includes('app.get("/api/site-settings"'), "Public and protected website settings APIs are missing.");
 assert.ok(site.includes('id="siteShareButton"') && site.includes("navigator.share"), "Customer website share action is missing.");
 assert.ok(site.includes("site-products-first") && site.includes("--product-columns"), "Product-first responsive storefront layout is missing.");
+assert.ok(site.includes("data-open-product") && site.includes("function openProductDetails(id)"), "Product cards must open product details when tapped.");
+assert.ok(site.includes("Buy Now · এখনই কিনুন"), "Product details must include a Buy Now action.");
+assert.ok(!site.includes("Shop by Category") && !site.includes("feature-catalog"), "Customer Shop by Category sections must remain removed.");
+assert.ok(read("flipkart-storefront.css").includes("#productGrid{grid-template-columns:repeat(5"), "Compact desktop product grid is missing.");
+assert.ok(read("flipkart-storefront.css").includes("repeat(3,minmax(0,1fr))"), "Compact mobile product grid is missing.");
+assert.ok(!site.includes("গড়বেতা পর্যন্ত লোকাল ফ্রি ডেলিভারি"), "Local free-delivery offer copy must stay removed.");
 assert.ok(site.includes('href="/white-marketplace.css?v=3"'), "White customer marketplace stylesheet is missing.");
 assert.equal(read("flipkart-storefront.css"), read("public/flipkart-storefront.css"), "Root and backend marketplace styles must stay identical.");
 assert.equal(read("white-marketplace.css"), read("public/white-marketplace.css"), "Root and backend white marketplace styles must stay identical.");
